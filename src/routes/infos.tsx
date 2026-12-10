@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Arch, Ornament, SectionHead, BUSINESS, HoursTable, OpenStatus, useReveal } from "@/components/brand";
+import { Arch, Ornament, SectionHead, BUSINESS, FindUs, useReveal } from "@/components/brand";
 import { SITE_URL } from "@/lib/site";
 import { useDetectedLanguage } from "@/i18n";
 import storyPartage from "@/assets/img/story-partage.webp";
@@ -42,36 +42,7 @@ function InfosPage() {
   return (
     <div ref={ref} className="bg-check">
       {/* Nous trouver */}
-      <section className="find bg-check-deep !border-t-0">
-        <div className="shead">
-          <span className="eyebrow">{t("infos.find.eyebrow")}</span>
-          <h2>{t("infos.find.titlePre")}<em>{t("infos.find.titleEm")}</em></h2>
-          <Ornament className="mt-6" />
-          <div className="mt-6 flex justify-center"><OpenStatus /></div>
-        </div>
-        <div className="find-in">
-          <div className="find-map">
-            <span className="pin"><i />Route 961 · Gambetta</span>
-            <iframe title={t("home.find.mapTitle")} src={BUSINESS.mapEmbed} loading="lazy" />
-          </div>
-          <div className="find-card">
-            <span className="eyebrow">{t("home.find.cardEyebrow")}</span>
-            <h2>{t("home.find.cardTitle1")}<br /><em>{t("home.find.cardTitle2")}</em></h2>
-            <span className="find-badge"><b>M</b>{t("common.metro")}</span>
-            <div className="find-rows">
-              <div className="find-row"><span className="k">{t("labels.address")}</span><span className="v"><bdi>{BUSINESS.address}</bdi></span></div>
-              <div className="find-row"><span className="k">{t("labels.hours")}</span><span className="v"><HoursTable /></span></div>
-              <div className="find-row"><span className="k">{t("labels.phone")}</span><span className="v"><a href={BUSINESS.phoneHref} dir="ltr">{BUSINESS.phone}</a></span></div>
-              <div className="find-row"><span className="k">{t("labels.delivery")}</span><span className="v"><a href={BUSINESS.deliveryUrl} target="_blank" rel="noreferrer">Deliveroo</a></span></div>
-              <div className="find-row"><span className="k">{t("labels.social")}</span><span className="v"><a href={BUSINESS.instagramUrl} target="_blank" rel="noreferrer" dir="ltr">{BUSINESS.instagram}</a></span></div>
-              <div className="find-row"><span className="k">{t("labels.google")}</span><span className="v"><a href={BUSINESS.googleMapsUrl} target="_blank" rel="noreferrer">{t("labels.viewProfile")}</a></span></div>
-            </div>
-            <a className="btn btn-red" href={BUSINESS.directionsUrl} target="_blank" rel="noreferrer">
-              {t("common.itinerary")} <span aria-hidden className="rtl:rotate-180">→</span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <FindUs eyebrow={t("infos.find.eyebrow")} titlePre={t("infos.find.titlePre")} titleEm={t("infos.find.titleEm")} className="!border-t-0" />
 
       {/* À propos */}
       <section className="py-14 sm:py-20 px-5 sm:px-8">

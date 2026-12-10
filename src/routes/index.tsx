@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation } from "react-i18next";
-import { Arch, Ornament, SectionHead, Stars, BUSINESS, OpenStatus, HoursTable, Wordmark, useReveal } from "@/components/brand";
+import { Arch, Ornament, SectionHead, Stars, BUSINESS, OpenStatus, FindUs, Wordmark, useReveal } from "@/components/brand";
 import { REVIEWS } from "@/data/reviews";
 import { SITE_URL } from "@/lib/site";
 import { useDetectedLanguage } from "@/i18n";
@@ -297,33 +297,7 @@ function Index() {
       </section>
 
       {/* ---------- ADDRESS + MAP ---------- */}
-      <section className="find bg-check-deep">
-        <div className="shead">
-          <span className="eyebrow">{t("home.find.eyebrow")}</span>
-          <h2>{t("home.find.titlePre")}<em>{t("home.find.titleEm")}</em></h2>
-          <Ornament className="mt-6" />
-        </div>
-        <div className="find-in">
-          <div className="find-map">
-            <span className="pin"><i />Route 961 · Gambetta</span>
-            <iframe title={t("home.find.mapTitle")} src={BUSINESS.mapEmbed} loading="lazy" />
-          </div>
-          <div className="find-card">
-            <span className="eyebrow">{t("home.find.cardEyebrow")}</span>
-            <h2>{t("home.find.cardTitle1")}<br /><em>{t("home.find.cardTitle2")}</em></h2>
-            <span className="find-badge"><b>M</b>{t("common.metro")}</span>
-            <div className="find-rows">
-              <div className="find-row"><span className="k">{t("labels.address")}</span><span className="v"><bdi>{BUSINESS.address}</bdi></span></div>
-              <div className="find-row"><span className="k">{t("labels.hours")}</span><span className="v"><HoursTable /></span></div>
-              <div className="find-row"><span className="k">{t("labels.phone")}</span><span className="v"><a href={BUSINESS.phoneHref} dir="ltr">{BUSINESS.phone}</a></span></div>
-              <div className="find-row"><span className="k">{t("labels.delivery")}</span><span className="v"><a href={BUSINESS.deliveryUrl} target="_blank" rel="noreferrer">Deliveroo</a></span></div>
-            </div>
-            <a className="btn btn-red" href={BUSINESS.directionsUrl} target="_blank" rel="noreferrer">
-              {t("common.itinerary")} <span aria-hidden className="rtl:rotate-180">→</span>
-            </a>
-          </div>
-        </div>
-      </section>
+      <FindUs eyebrow={t("home.find.eyebrow")} titlePre={t("home.find.titlePre")} titleEm={t("home.find.titleEm")} />
     </div>
   );
 }

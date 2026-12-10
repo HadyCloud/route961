@@ -65,8 +65,7 @@
     "phone": "Téléphone",
     "delivery": "Livraison",
     "social": "Instagram",
-    "google": "Google",
-    "viewProfile": "Voir la fiche et les avis"
+    "googleLink": "Voir la fiche Google"
   },
   "home": {
     "hero": {
@@ -124,10 +123,7 @@
       "eyebrow": "Nous trouver",
       "titlePre": "Faites un ",
       "titleEm": "petit détour.",
-      "mapTitle": "Plan d'accès, Route 961, Lille",
-      "cardEyebrow": "Adresse & accès",
-      "cardTitle1": "À deux pas du",
-      "cardTitle2": "métro Gambetta."
+      "mapTitle": "Plan d'accès, Route 961, Lille"
     }
   },
   "carte": {
@@ -294,5 +290,14 @@
         }
       ]
     }
+  },
+  "daysShort": {
+    "0": "Dim",
+    "1": "Lun",
+    "2": "Mar",
+    "3": "Mer",
+    "4": "Jeu",
+    "5": "Ven",
+    "6": "Sam"
   }
 }

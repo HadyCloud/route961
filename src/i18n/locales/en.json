@@ -65,8 +65,7 @@
     "phone": "Phone",
     "delivery": "Delivery",
     "social": "Instagram",
-    "google": "Google",
-    "viewProfile": "See listing and reviews"
+    "googleLink": "See it on Google"
   },
   "home": {
     "hero": {
@@ -124,10 +123,7 @@
       "eyebrow": "Find us",
       "titlePre": "Take a ",
       "titleEm": "little detour.",
-      "mapTitle": "Map, Route 961, Lille",
-      "cardEyebrow": "Address & access",
-      "cardTitle1": "A short walk from",
-      "cardTitle2": "Gambetta metro."
+      "mapTitle": "Map, Route 961, Lille"
     }
   },
   "carte": {
@@ -294,5 +290,14 @@
         }
       ]
     }
+  },
+  "daysShort": {
+    "0": "Sun",
+    "1": "Mon",
+    "2": "Tue",
+    "3": "Wed",
+    "4": "Thu",
+    "5": "Fri",
+    "6": "Sat"
   }
 }

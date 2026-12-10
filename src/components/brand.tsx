@@ -2,12 +2,14 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { SUPPORTED_LANGUAGES, setLanguage, type Lang } from "@/i18n";
-import { HOURS, WEEK_ORDER, fmtDay, fmtTime, openState, parisNow, type OpenState } from "@/lib/hours";
+import { HOURS, fmtDay, fmtTime, hourGroups, openState, parisNow, type OpenState } from "@/lib/hours";
 
 export const BUSINESS = {
   name: "Route 961",
   tagline: "Street food libanaise",
   address: "40 place de la Nouvelle Aventure, 59000 Lille",
+  street: "40 place de la Nouvelle Aventure",
+  city: "59000 Lille",
   addressShort: "40 pl. Nouvelle Aventure",
   phone: "03 63 66 23 22",
   phoneHref: "tel:+33363662322",
@@ -172,22 +174,103 @@ export function OpenStatus({ className = "" }: { className?: string }) {
   );
 }
 
-/* ---------- Week hours table, today highlighted ---------- */
-export function HoursTable() {
+/* ---------- Small icons ---------- */
+function InstagramIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4.2" />
+      <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+function ScooterIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <circle cx="6" cy="17" r="2.6" />
+      <circle cx="18" cy="17" r="2.6" />
+      <path d="M8.6 17h6.8l2-6.5H20" />
+      <path d="M14 6h2.2l1.2 4.5" />
+      <rect x="2.5" y="8" width="7" height="5.5" rx="1.2" />
+    </svg>
+  );
+}
+
+/* ---------- Find us: map + a clean info card ---------- */
+export function FindUs({ eyebrow, titlePre, titleEm, className = "" }: { eyebrow: string; titlePre: string; titleEm: string; className?: string }) {
   const { t, i18n } = useTranslation();
+  const lang = i18n.language;
   const [today, setToday] = useState<number | null>(null);
   useEffect(() => setToday(parisNow().day), []);
+  const dayLabel = (days: number[]) =>
+    days.length > 1 ? `${t(`daysShort.${days[0]}`)}–${t(`daysShort.${days[days.length - 1]}`)}` : t(`daysShort.${days[0]}`);
+
   return (
-    <span className="hours-table">
-      {WEEK_ORDER.map((d) => (
-        <span key={d} className="contents">
-          <span className={`capitalize ${today === d ? "today" : "text-[color:var(--cream)]/70"}`}>{t(`days.${d}`)}</span>
-          <span className={today === d ? "today" : ""} dir="ltr">
-            {HOURS[d].length ? fmtDay(d, i18n.language) : t("status.closedAllDay")}
-          </span>
-        </span>
-      ))}
-    </span>
+    <section className={`find bg-check-deep ${className}`}>
+      <div className="shead">
+        <span className="eyebrow">{eyebrow}</span>
+        <h2>{titlePre}<em>{titleEm}</em></h2>
+        <Ornament className="mt-6" />
+      </div>
+      <div className="find-in">
+        <div className="find-map">
+          <span className="pin"><i />Route 961 · Gambetta</span>
+          <iframe title={t("home.find.mapTitle")} src={BUSINESS.mapEmbed} loading="lazy" />
+        </div>
+
+        <div className="find-card">
+          <div className="find-item">
+            <span className="find-k"><i />{t("labels.address")}</span>
+            <address className="find-v not-italic">
+              <bdi>{BUSINESS.street}</bdi><br /><bdi>{BUSINESS.city}</bdi>
+            </address>
+            <span className="find-metro"><b>M</b>{t("common.metro")}</span>
+          </div>
+
+          <div className="find-item">
+            <span className="find-k"><i />{t("labels.hours")}</span>
+            <div className="find-hours">
+              {hourGroups().map((g) => (
+                <div key={g.days.join("-")} className={`find-hrow ${today !== null && g.days.includes(today) ? "today" : ""}`}>
+                  <span>{dayLabel(g.days)}</span>
+                  {g.hours.length ? <span dir="ltr">{fmtDay(g.days[0], lang)}</span> : <em>{t("status.closedAllDay")}</em>}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="find-item">
+            <span className="find-k"><i />{t("labels.phone")}</span>
+            <a className="find-v" href={BUSINESS.phoneHref} dir="ltr">{BUSINESS.phone}</a>
+          </div>
+
+          <div className="find-item">
+            <span className="find-k"><i />{t("labels.social")}</span>
+            <a className="find-link" href={BUSINESS.instagramUrl} target="_blank" rel="noreferrer">
+              <InstagramIcon /><span dir="ltr">{BUSINESS.instagram}</span>
+            </a>
+          </div>
+
+          <div className="find-item">
+            <span className="find-k"><i />{t("labels.delivery")}</span>
+            <a className="find-link" href={BUSINESS.deliveryUrl} target="_blank" rel="noreferrer">
+              <ScooterIcon /><span>Deliveroo</span>
+            </a>
+          </div>
+
+          <OpenStatus className="status-bar" />
+
+          <div className="find-actions">
+            <a className="btn btn-red" href={BUSINESS.directionsUrl} target="_blank" rel="noreferrer">
+              {t("common.itinerary")} <span aria-hidden className="rtl:rotate-180">→</span>
+            </a>
+            <a className="find-more" href={BUSINESS.googleMapsUrl} target="_blank" rel="noreferrer">
+              {t("labels.googleLink")} <span aria-hidden className="rtl:rotate-180">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

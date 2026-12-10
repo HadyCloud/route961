@@ -26,6 +26,17 @@ export function fmtDay(day: number, lang: string): string {
   return HOURS[day].map(([a, b]) => `${fmtTime(a, lang)}–${fmtTime(b, lang)}`).join(" · ");
 }
 
+/** Consecutive days (Monday first) that share the same hours, e.g. Mar–Sam. */
+export function hourGroups(): { days: number[]; hours: [number, number][] }[] {
+  const groups: { days: number[]; hours: [number, number][] }[] = [];
+  for (const d of WEEK_ORDER) {
+    const last = groups[groups.length - 1];
+    if (last && JSON.stringify(HOURS[last.days[0]]) === JSON.stringify(HOURS[d])) last.days.push(d);
+    else groups.push({ days: [d], hours: HOURS[d] });
+  }
+  return groups;
+}
+
 /** Current day (0–6) and minute in Paris, whatever the visitor's own time zone. */
 export function parisNow(date = new Date()): { day: number; min: number } {
   const parts = new Intl.DateTimeFormat("en-GB", {
