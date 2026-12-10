@@ -1,0 +1,578 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Route 961 — design system (MAGIE structure, Route 961 identity)
+ * Colours sampled from the logo, the shopfront sign and the posters:
+ * burgundy shopfront, logo red, poster cream, black ink.
+ * Type mapped from the signage: condensed caps for "ROUTE",
+ * geometric sans for "Destination liban", brush script for "Get your hands dirty".
+ */
+
+:root {
+  --wine: #5a1418;        /* main ground: the shopfront burgundy, deepened */
+  --wine-deep: #370b0e;   /* nav, footer, deep sections */
+  --wine-mid: #7c1c22;    /* cards, hover */
+  --red: #c1121f;         /* logo red */
+  --red-bright: #e0202f;
+  --cream: #f7ebdd;       /* poster cream */
+  --paper: #fbf4ea;
+  --sand: #efcfae;        /* accent text on dark (role of Magie's gold) */
+  --ink: #1a1012;
+  --line: rgba(247, 235, 221, 0.32);
+  --line-soft: rgba(247, 235, 221, 0.16);
+  --sand-15: rgba(239, 207, 174, 0.14);
+
+  --background: var(--wine);
+  --foreground: var(--cream);
+
+  --font-display: "Oswald", "Cairo", "Arial Narrow", sans-serif;
+  --font-label: "Outfit", "Cairo", system-ui, sans-serif;
+  --font-body: "Outfit", "Cairo", system-ui, sans-serif;
+  --font-script: "Yellowtail", "Cairo", cursive;
+}
+
+@theme inline {
+  --color-wine: var(--wine);
+  --color-wine-deep: var(--wine-deep);
+  --color-wine-mid: var(--wine-mid);
+  --color-red: var(--red);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-display: var(--font-display);
+  --font-label: var(--font-label);
+  --font-body: var(--font-body);
+  --font-script: var(--font-script);
+}
+
+@layer base {
+  html {
+    background: var(--wine-deep);
+  }
+  body {
+    background: var(--wine);
+    color: var(--cream);
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--red);
+    color: var(--cream);
+  }
+  :focus-visible {
+    outline: 2px solid var(--sand);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 1;
+  }
+  /* Emphasis inside headings: the posters' brush script ("Get your hands dirty") */
+  h1 em, h2 em, h3 em, .display em {
+    font-family: var(--font-script);
+    font-style: normal;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--sand);
+    font-size: 1.08em;
+    line-height: 0.9;
+  }
+  p { margin: 0; }
+}
+
+@layer components {
+/* Arabic: no tracking (it breaks letter joining), no forced caps */
+html[lang="ar"] body { font-family: "Cairo", system-ui, sans-serif; }
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .btn,
+html[lang="ar"] .ticker-track,
+html[lang="ar"] [class*="tracking-"] { letter-spacing: 0 !important; }
+html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-family: "Cairo", sans-serif; font-weight: 700; }
+
+/* ---------- Gingham texture (the red/white checked paper), barely there ---------- */
+.bg-check {
+  background-color: var(--wine);
+  background-image:
+    linear-gradient(90deg, rgba(247,235,221,0.018) 50%, transparent 50%),
+    linear-gradient(rgba(247,235,221,0.018) 50%, transparent 50%);
+  background-size: 34px 34px;
+}
+.bg-check-deep {
+  background-color: var(--wine-deep);
+  background-image:
+    linear-gradient(90deg, rgba(247,235,221,0.02) 50%, transparent 50%),
+    linear-gradient(rgba(247,235,221,0.02) 50%, transparent 50%);
+  background-size: 34px 34px;
+}
+.bg-red {
+  background-color: var(--red);
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,0.035) 50%, transparent 50%),
+    linear-gradient(rgba(255,255,255,0.035) 50%, transparent 50%);
+  background-size: 34px 34px;
+}
+
+/* ---------- Typography helpers ---------- */
+.eyebrow {
+  font-family: var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-size: 0.72rem;
+  color: var(--sand);
+  font-weight: 500;
+}
+/* "— Destination Liban —": spaced caps between two rules, as on the posters */
+.eyebrow-ruled {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9em;
+}
+.eyebrow-ruled::before, .eyebrow-ruled::after {
+  content: "";
+  width: 1.6rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 1;
+}
+
+/* ---------- Wordmark: ROUTE ’961 / Destination liban ---------- */
+.wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+  direction: ltr;
+  color: var(--cream);
+}
+.wordmark .wm-row { display: inline-flex; align-items: flex-start; gap: 0.12em; }
+.wordmark .wm-route {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  font-size: 1em;
+  line-height: 0.82;
+  text-transform: uppercase;
+}
+.wordmark .wm-961 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.5em;
+  line-height: 0.8;
+  padding-bottom: 0.14em;
+  border-bottom: 0.11em solid var(--red-bright);
+}
+.wordmark .wm-tag {
+  font-family: var(--font-label);
+  font-weight: 400;
+  font-size: max(0.2em, 9px);
+  letter-spacing: 0.04em;
+  margin-top: 0.32em;
+  opacity: 0.85;
+}
+
+/* ---------- Arch frame (cream line on burgundy) ---------- */
+.arch {
+  border-radius: 999px 999px 10px 10px;
+  border: 2px solid var(--cream);
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 30px 60px -30px rgba(0,0,0,0.7),
+    inset 0 0 0 6px rgba(55,11,14,0.45),
+    inset 0 0 0 7px var(--line);
+  background: var(--wine-deep);
+}
+.arch img, .arch video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.arch-thin {
+  border-radius: 999px 999px 8px 8px;
+  border: 1.5px solid var(--line);
+  overflow: hidden;
+  background: var(--wine-deep);
+}
+.arch-thin img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 0.95rem 1.6rem;
+  min-height: 48px;
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 0.74rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease, color 250ms ease, border-color 250ms ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+.btn-red {
+  background: linear-gradient(180deg, var(--red-bright) 0%, var(--red) 60%, #a50f1a 100%);
+  color: #fff;
+  border-color: rgba(247,235,221,0.35);
+  box-shadow: 0 12px 26px -14px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.25);
+}
+.btn-red:hover { transform: translateY(-1px); box-shadow: 0 18px 32px -14px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.35); }
+.btn-cream {
+  background: var(--cream);
+  color: var(--red);
+  box-shadow: 0 12px 26px -14px rgba(0,0,0,0.6);
+}
+.btn-cream:hover { transform: translateY(-1px); background: #fff; }
+.btn-outline {
+  border-color: var(--cream);
+  color: var(--cream);
+  background: transparent;
+}
+.btn-outline:hover { background: rgba(247,235,221,0.08); color: #fff; }
+.btn-outline-red {
+  border-color: var(--red);
+  color: var(--red);
+  background: transparent;
+}
+.btn-outline-red:hover { background: rgba(193,18,31,0.07); }
+
+/* ---------- Ornament divider: rule · cedar · rule ---------- */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--sand);
+}
+.ornament::before, .ornament::after {
+  content: "";
+  width: 4rem;
+  height: 1px;
+  background: var(--line);
+}
+.ornament.on-light { color: var(--red); }
+.ornament.on-light::before, .ornament.on-light::after { background: rgba(26,16,18,0.25); }
+
+/* ---------- Hairline dividers ---------- */
+.hairline { border-top: 1px solid var(--line); }
+.hairline-b { border-bottom: 1px solid var(--line); }
+
+/* ---------- Dotted price leader (menu) ---------- */
+.leader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+}
+.leader .dish { color: var(--cream); min-width: 0; flex-basis: 9rem; flex-grow: 1; }
+.leader .dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--line);
+  transform: translateY(-4px);
+  min-width: 0.75rem;
+}
+.leader .price {
+  color: var(--sand);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Ticker (the red banner of the posters) ---------- */
+.ticker {
+  overflow: hidden;
+  background: var(--red);
+  border-bottom: 1px solid rgba(0,0,0,0.25);
+  padding: 0.5rem 0;
+  direction: ltr;
+}
+.ticker-track {
+  display: inline-flex;
+  gap: 2.5rem;
+  white-space: nowrap;
+  animation: ticker 45s linear infinite;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #fff;
+  font-size: 0.78rem;
+  padding-left: 2.5rem;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes ticker-rev {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+/* ---------- Reviews strip (two rows, opposite directions) ---------- */
+.reviews-row { overflow: hidden; direction: ltr; }
+.reviews-track {
+  display: inline-flex;
+  gap: 2.5rem;
+  animation: ticker 70s linear infinite;
+  padding-left: 2.5rem;
+}
+.reviews-track.rev { animation-name: ticker-rev; animation-duration: 80s; }
+.reviews-row:hover .reviews-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .reviews-track { animation: none; flex-wrap: wrap; padding-left: 0; }
+}
+
+/* ---------- Hero crossfade + Ken Burns ---------- */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1400ms ease;
+}
+.hero-slide.on { opacity: 1; }
+.hero-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+}
+.hero-slide.on img { animation: kenburns 9s ease-out forwards; }
+@keyframes kenburns {
+  from { transform: scale(1.04); }
+  to { transform: scale(1.14); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+  .hero-slide.on img { animation: none; }
+}
+
+/* ---------- Live open/closed pill ---------- */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(55,11,14,0.55);
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.status-pill i {
+  width: 8px; height: 8px; border-radius: 50%;
+  font-style: normal;
+  background: #9a8f88;
+}
+.status-pill.open i { background: #49d17d; box-shadow: 0 0 10px #49d17d; }
+.status-pill.closed i { background: var(--red-bright); box-shadow: 0 0 10px var(--red-bright); }
+
+/* ---------- Fade / rise on scroll ---------- */
+.rise {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 700ms ease, transform 700ms ease;
+}
+.rise.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rise { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Category rail ---------- */
+.cat-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1.5px solid var(--line);
+  transition: border-color 250ms ease, transform 250ms ease;
+  flex-shrink: 0;
+}
+.cat-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cat-active .cat-circle { border-color: var(--cream); border-width: 2px; transform: scale(1.05); }
+.cat-active .cat-label { color: #fff; }
+
+/* Screen reader only */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* ---------- Nous trouver (find us) ---------- */
+.find {
+  padding: 110px 5vw;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.shead { text-align: center; max-width: 680px; margin: 0 auto; }
+.shead h2 {
+  font-size: clamp(36px, 5.4vw, 64px);
+  color: var(--cream);
+  margin-top: 16px;
+}
+.find-in {
+  max-width: 1160px;
+  margin: 70px auto 0;
+  display: grid;
+  grid-template-columns: 1.02fr .98fr;
+  gap: 64px;
+  align-items: stretch;
+}
+.find-map {
+  position: relative;
+  overflow: hidden;
+  border: 5px solid var(--cream);
+  border-radius: 999px 999px 12px 12px;
+  min-height: 400px;
+  box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7);
+}
+.find-map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(.25) sepia(.18) contrast(.95) brightness(.95);
+}
+.find-map .pin {
+  position: absolute;
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px;
+  background: var(--red);
+  border: 1px solid rgba(247,235,221,0.5);
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px -8px rgba(0,0,0,0.6);
+}
+.find-map .pin i {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 10px #fff;
+  font-style: normal;
+}
+.find-card { display: flex; flex-direction: column; justify-content: center; padding: 6px 0; }
+.find-card h2 {
+  font-size: clamp(32px, 4.2vw, 54px);
+  color: var(--cream);
+  line-height: 1.02;
+  margin-top: 14px;
+}
+.find-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 26px;
+  padding: 8px 16px 8px 8px;
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.find-badge b {
+  display: inline-grid;
+  place-items: center;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.find-rows { margin-top: 32px; border-top: 1px solid var(--line); }
+.find-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 24px;
+  padding: 16px 2px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.find-row .k {
+  font-family: var(--font-label);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--sand);
+  flex: 0 0 auto;
+}
+.find-row .v {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 17px;
+  color: var(--cream);
+  text-align: end;
+  line-height: 1.45;
+}
+.find-row .v a { color: var(--cream); text-decoration: none; border-bottom: 1px solid var(--red-bright); }
+.find-card .btn { margin-top: 36px; align-self: flex-start; }
+.hours-table { display: grid; grid-template-columns: auto auto; column-gap: 14px; row-gap: 2px; justify-content: end; }
+.hours-table .today { color: #fff; font-weight: 600; }
+.hours-table > span > span:last-child { white-space: nowrap; }
+@media (max-width: 560px) {
+  .find-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .find-row .v { text-align: start; }
+  .hours-table { justify-content: start; column-gap: 18px; }
+}
+@media (max-width: 860px) {
+  .find-in { grid-template-columns: 1fr; }
+  .find-map { min-height: 320px; }
+}
+
+}

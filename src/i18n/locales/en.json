@@ -1,0 +1,312 @@
+{
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "infos": "Info",
+    "order": "Order",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "backHome": "Route 961, back to home",
+    "label": "Main navigation",
+    "language": "Language"
+  },
+  "ticker": [
+    "Route ’961",
+    "Lebanese street food",
+    "Signature homemade sauce",
+    "Shawarma · Shish taouk · Wings",
+    "Gambetta metro",
+    "Delivery on Deliveroo"
+  ],
+  "footer": {
+    "description": "Lebanese street food in Lille: sandwiches, burgers, wings and falafel, with a signature homemade sauce.",
+    "address": "Address",
+    "contact": "Contact",
+    "delivery": "Order on Deliveroo",
+    "location": "Lille · Gambetta"
+  },
+  "notFound": {
+    "eyebrow": "Wrong exit",
+    "title": "404",
+    "text": "This page doesn't exist. Let's get you back on the road.",
+    "cta": "Back to home"
+  },
+  "errorPage": {
+    "eyebrow": "Small detour",
+    "title": "This page took a wrong turn",
+    "text": "Refresh the page or go back to the home page.",
+    "retry": "Try again",
+    "home": "Home"
+  },
+  "common": {
+    "reviewButton": "Leave a Google review",
+    "reviewsSuffix": "Google reviews",
+    "discover": "Discover",
+    "seeFullMenu": "See the full menu",
+    "itinerary": "Directions",
+    "signature": "Signature",
+    "new": "New",
+    "metro": "Gambetta metro · line 1",
+    "stars": "{{count}} out of 5 stars"
+  },
+  "status": {
+    "hours": "12–3pm · 7–11pm",
+    "openUntil": "Open · until {{time}}",
+    "closedOpensAt": "Closed · opens at {{time}}",
+    "closedOpensTomorrow": "Closed · opens tomorrow at {{time}}",
+    "closedOpensDay": "Closed · opens {{day}} at {{time}}",
+    "closedAllDay": "Closed"
+  },
+  "days": {
+    "0": "Sunday",
+    "1": "Monday",
+    "2": "Tuesday",
+    "3": "Wednesday",
+    "4": "Thursday",
+    "5": "Friday",
+    "6": "Saturday"
+  },
+  "labels": {
+    "address": "Address",
+    "hours": "Hours",
+    "phone": "Phone",
+    "delivery": "Delivery",
+    "social": "Instagram",
+    "google": "Google",
+    "viewProfile": "See listing and reviews"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Lille · Gambetta",
+      "script": "Destination Lebanon",
+      "subtitle": "Shawarma, shish taouk, burgers and wings, with our signature homemade sauce. On Place de la Nouvelle Aventure, a short walk from Gambetta metro.",
+      "ctaMenu": "See the menu",
+      "ctaOrder": "Order delivery",
+      "imageAlt": "A Route 961 burger on its logo-printed paper"
+    },
+    "maison": {
+      "eyebrow": "The house",
+      "title1": "Next exit,",
+      "title2": "Lebanon.",
+      "p1": "On Place de la Nouvelle Aventure, a short walk from Gambetta metro, Route 961 serves Lebanese street food the way we love it: shawarma from the spit to the Lebanese bread, marinated shish taouk, crispy falafel, plus burgers and wings.",
+      "p2": "961 is Lebanon's dialling code. Travel posters on the walls, our signature homemade sauce in every sandwich. A little hunger, and off you go.",
+      "cta": "Practical info",
+      "aside": "Eat in · Takeaway · Delivery",
+      "imageAlt": "Two Route 961 wraps raised in a toast in front of Lebanon travel posters"
+    },
+    "signature": {
+      "eyebrow": "The must-haves",
+      "titlePre": "Three classics, ",
+      "titleEm": "one road."
+    },
+    "cravings": {
+      "eyebrow": "Your craving",
+      "titlePre": "Four cravings, ",
+      "titleEm": "no detour.",
+      "subtitle": "Sandwich, burger, wings or falafel: every craving has its page on the menu."
+    },
+    "openWings": {
+      "eyebrow": "Open Wings nights",
+      "title1": "All-you-can-eat",
+      "title2": "wings.",
+      "text": "The night for wing lovers: one price, and wings for as long as you can keep up. Two sittings per night, by phone booking only.",
+      "facts": [
+        {
+          "k": "Price",
+          "v": "€18 / person"
+        },
+        {
+          "k": "1st sitting",
+          "v": "7 – 8:30pm"
+        },
+        {
+          "k": "2nd sitting",
+          "v": "9 – 10:30pm"
+        }
+      ],
+      "ctaCall": "Book",
+      "ctaFollow": "Dates on Instagram",
+      "note": "Upcoming nights are announced on Instagram.",
+      "imageAlt": "A wing dipped in sauce above a basket of Route 961 wings"
+    },
+    "reviews": {
+      "eyebrow": "What people say",
+      "suffix": "from {{count}} reviews",
+      "subtitle": "Google reviews quoted as written, in their authors' own language."
+    },
+    "find": {
+      "eyebrow": "Find us",
+      "titlePre": "Take a ",
+      "titleEm": "little detour.",
+      "mapTitle": "Map, Route 961, Lille",
+      "cardEyebrow": "Address & access",
+      "cardTitle1": "A short walk from",
+      "cardTitle2": "Gambetta metro."
+    }
+  },
+  "carte": {
+    "header": {
+      "eyebrow": "The menu",
+      "titlePre": "Fill up, ",
+      "titleEm": "on flavour.",
+      "subtitle": "Lebanese sandwiches, burgers, wings and mezze, to eat in, take away or have delivered. Every meal deal comes with fries, a sauce and a drink."
+    },
+    "categoriesLabel": "Menu sections",
+    "categoryLabels": {
+      "sandwichs": "Sandwiches",
+      "burgers": "Burgers",
+      "wings": "Wings",
+      "falafel": "Falafel & mezze",
+      "cotes": "Sides & drinks"
+    },
+    "filters": {
+      "vegetarian": "Vegetarian"
+    },
+    "empty": {
+      "filtered": "No vegetarian dish in this section."
+    },
+    "priceOnSite": "Price in store",
+    "from": "from {{price}}",
+    "menuLabel": "Meal deal",
+    "notes": {
+      "menu": "Meal deal: with fries, a sauce and a drink.",
+      "wings": "Three recipes for your wings: 961, Garlic love and Barbecue chill."
+    },
+    "legal": "Prices include VAT, are given as a guide and may change. Any allergy? Please tell the team before ordering.",
+    "dishes": {
+      "sandwichs": {
+        "shawarma": {
+          "name": "Chicken shawarma",
+          "desc": "From the spit to the Lebanese bread, with the house sauce."
+        },
+        "shishTaouk": {
+          "name": "Shish taouk",
+          "desc": "Marinated grilled chicken, rolled in Lebanese bread."
+        },
+        "caesar": {
+          "name": "Chicken Caesar wrap",
+          "desc": "The Caesar classic, as a wrap."
+        },
+        "veggy": {
+          "name": "Veggy wrap",
+          "desc": "Falafel wrap, 100% vegetarian."
+        },
+        "king961": {
+          "name": "King 961",
+          "desc": "The no. 1 shawarma: shawarma, fries, pickles, garlic sauce and Lebanese bread."
+        },
+        "sandwichXl": {
+          "name": "XL sandwich",
+          "desc": "Same taste, same pleasure… just a LOT bigger."
+        }
+      },
+      "burgers": {
+        "burger961": {
+          "name": "961 Burger",
+          "desc": "The house signature burger, built step by step."
+        },
+        "libanais": {
+          "name": "Lebanese-style burger",
+          "desc": "Meat with oriental spices, coleslaw and house sauce."
+        },
+        "doublePatty": {
+          "name": "Double Patty",
+          "desc": "Two juicy patties and melted cheese."
+        }
+      },
+      "wings": {
+        "wings961": {
+          "name": "961 Wings",
+          "desc": "Your choice: 961, Garlic love or Barbecue chill."
+        },
+        "openWings": {
+          "name": "All-you-can-eat Open Wings",
+          "desc": "On selected nights, booking on 03 63 66 23 22. Dates announced on Instagram."
+        }
+      },
+      "falafel": {
+        "falafel": {
+          "name": "Falafel",
+          "desc": "Crispy outside, soft inside."
+        },
+        "hommos": {
+          "name": "Hummus",
+          "desc": "A piece of bread, a generous scoop of hummus."
+        },
+        "assietteTaouk": {
+          "name": "Shish Taouk plate",
+          "desc": "Marinated grilled chicken, golden fries, fresh salad, hummus and homemade garlic sauce."
+        }
+      },
+      "cotes": {
+        "frites": {
+          "name": "Fries"
+        },
+        "canette": {
+          "name": "Soft drink (can)"
+        },
+        "eau": {
+          "name": "Water 50 cl"
+        }
+      }
+    }
+  },
+  "infos": {
+    "find": {
+      "eyebrow": "Practical info",
+      "titlePre": "Welcome ",
+      "titleEm": "aboard."
+    },
+    "about": {
+      "eyebrow": "About",
+      "titlePre": "Lebanon, ",
+      "titleEm": "in Lille.",
+      "p1": "Route 961 is Lebanese street food, Lille style: generous sandwiches, burgers, wings and falafel, served with a smile and a signature homemade sauce.",
+      "p2": "You drop by for a little hunger and stay for the best break of the day. Eat in, take away or delivery: every order heads the same way.",
+      "quote": "Get your hands dirty.",
+      "imageAlt": "Two friends sharing wraps at Route 961"
+    },
+    "instagram": {
+      "titlePre": "Live ",
+      "titleEm": "from the road.",
+      "subtitle": "New dishes, Open Wings nights and behind the scenes: it all lands on Instagram first.",
+      "postAlt": "Route 961 Instagram post no. {{n}}",
+      "follow": "Follow @route961.fr"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "titlePre": "Before you ",
+      "titleEm": "hit the road.",
+      "items": [
+        {
+          "q": "What are your opening hours?",
+          "a": "Monday 7pm to 10:30pm. Tuesday to Saturday 12pm to 3pm and 7pm to 11pm. Sunday 12pm to 3pm and 7pm to 10:30pm."
+        },
+        {
+          "q": "How do I get there?",
+          "a": "We're at 40 Place de la Nouvelle Aventure, Lille, a short walk from Gambetta metro (line 1)."
+        },
+        {
+          "q": "Do I need to book?",
+          "a": "No, just drop by to eat in or take away. Only the Open Wings nights are by booking, on 03 63 66 23 22."
+        },
+        {
+          "q": "Do you deliver?",
+          "a": "Yes, on Deliveroo and Uber Eats."
+        },
+        {
+          "q": "Are there vegetarian dishes?",
+          "a": "Yes: the falafel Veggy wrap, the falafel portion, hummus and fries."
+        },
+        {
+          "q": "What's in a meal deal?",
+          "a": "Your sandwich or burger, with fries, a sauce and a drink."
+        },
+        {
+          "q": "What are the Open Wings nights?",
+          "a": "All-you-can-eat wing nights at €18 per person, in two sittings (7–8:30pm and 9–10:30pm), by booking only. Dates are announced on Instagram."
+        }
+      ]
+    }
+  }
+}

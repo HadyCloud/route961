@@ -1,0 +1,312 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "menu": "La Carte",
+    "infos": "Infos",
+    "order": "Commander",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "backHome": "Route 961, retour à l'accueil",
+    "label": "Navigation principale",
+    "language": "Langue"
+  },
+  "ticker": [
+    "Route ’961",
+    "Street food libanaise",
+    "Sauce signature faite maison",
+    "Shawarma · Shish taouk · Wings",
+    "Métro Gambetta",
+    "Livraison Deliveroo"
+  ],
+  "footer": {
+    "description": "Street food libanaise à Lille : sandwichs, burgers, wings et falafels, avec une sauce signature faite maison.",
+    "address": "Adresse",
+    "contact": "Contact",
+    "delivery": "Commander sur Deliveroo",
+    "location": "Lille · Gambetta"
+  },
+  "notFound": {
+    "eyebrow": "Mauvaise sortie",
+    "title": "404",
+    "text": "Cette page n'existe pas. On vous remet sur la bonne route.",
+    "cta": "Retour à l'accueil"
+  },
+  "errorPage": {
+    "eyebrow": "Petit détour",
+    "title": "Cette page a pris un mauvais virage",
+    "text": "Rafraîchissez la page ou revenez à l'accueil.",
+    "retry": "Réessayer",
+    "home": "Accueil"
+  },
+  "common": {
+    "reviewButton": "Laisser un avis Google",
+    "reviewsSuffix": "avis Google",
+    "discover": "Découvrir",
+    "seeFullMenu": "Voir toute la carte",
+    "itinerary": "Itinéraire",
+    "signature": "Signature",
+    "new": "Nouveau",
+    "metro": "Métro Gambetta · ligne 1",
+    "stars": "{{count}} étoiles sur 5"
+  },
+  "status": {
+    "hours": "12h–15h · 19h–23h",
+    "openUntil": "Ouvert · jusqu'à {{time}}",
+    "closedOpensAt": "Fermé · ouvre à {{time}}",
+    "closedOpensTomorrow": "Fermé · ouvre demain à {{time}}",
+    "closedOpensDay": "Fermé · ouvre {{day}} à {{time}}",
+    "closedAllDay": "Fermé"
+  },
+  "days": {
+    "0": "dimanche",
+    "1": "lundi",
+    "2": "mardi",
+    "3": "mercredi",
+    "4": "jeudi",
+    "5": "vendredi",
+    "6": "samedi"
+  },
+  "labels": {
+    "address": "Adresse",
+    "hours": "Horaires",
+    "phone": "Téléphone",
+    "delivery": "Livraison",
+    "social": "Instagram",
+    "google": "Google",
+    "viewProfile": "Voir la fiche et les avis"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Lille · Gambetta",
+      "script": "Destination Liban",
+      "subtitle": "Shawarma, shish taouk, burgers et wings, relevés d'une sauce signature faite maison. Place de la Nouvelle Aventure, à deux pas du métro Gambetta.",
+      "ctaMenu": "Découvrir la carte",
+      "ctaOrder": "Commander en livraison",
+      "imageAlt": "Un burger Route 961 posé sur son papier imprimé au logo"
+    },
+    "maison": {
+      "eyebrow": "La Maison",
+      "title1": "Prochaine sortie,",
+      "title2": "le Liban.",
+      "p1": "Sur la place de la Nouvelle Aventure, à deux pas du métro Gambetta, Route 961 sert la street food libanaise comme on l'aime : le shawarma de la broche au pain libanais, le shish taouk mariné, les falafels croustillants, mais aussi des burgers et des wings.",
+      "p2": "961, c'est l'indicatif du Liban. Aux murs, des affiches de voyage ; dans chaque sandwich, notre sauce signature faite maison. Une petite faim, et c'est le départ.",
+      "cta": "Infos pratiques",
+      "aside": "Sur place · À emporter · Livraison",
+      "imageAlt": "Deux wraps Route 961 trinquent devant des affiches de voyage du Liban"
+    },
+    "signature": {
+      "eyebrow": "Les incontournables",
+      "titlePre": "Trois classiques, ",
+      "titleEm": "une seule route."
+    },
+    "cravings": {
+      "eyebrow": "Votre envie",
+      "titlePre": "Quatre envies, ",
+      "titleEm": "zéro détour.",
+      "subtitle": "Sandwich, burger, wings ou falafels : chaque envie a sa page sur la carte."
+    },
+    "openWings": {
+      "eyebrow": "Les soirées Open Wings",
+      "title1": "Wings",
+      "title2": "à volonté.",
+      "text": "Le rendez-vous des fans de wings : un prix unique, et des wings tant que vous suivez. Deux services par soirée, uniquement sur réservation, par téléphone.",
+      "facts": [
+        {
+          "k": "Prix",
+          "v": "18 € / pers."
+        },
+        {
+          "k": "1er service",
+          "v": "19h – 20h30"
+        },
+        {
+          "k": "2e service",
+          "v": "21h – 22h30"
+        }
+      ],
+      "ctaCall": "Réserver",
+      "ctaFollow": "Les dates sur Instagram",
+      "note": "Les prochaines soirées sont annoncées sur Instagram.",
+      "imageAlt": "Une wing trempée dans la sauce au-dessus d'un panier de wings Route 961"
+    },
+    "reviews": {
+      "eyebrow": "Ils en parlent",
+      "suffix": "sur {{count}} avis",
+      "subtitle": "Des avis Google cités tels quels, dans la langue de leurs auteurs."
+    },
+    "find": {
+      "eyebrow": "Nous trouver",
+      "titlePre": "Faites un ",
+      "titleEm": "petit détour.",
+      "mapTitle": "Plan d'accès, Route 961, Lille",
+      "cardEyebrow": "Adresse & accès",
+      "cardTitle1": "À deux pas du",
+      "cardTitle2": "métro Gambetta."
+    }
+  },
+  "carte": {
+    "header": {
+      "eyebrow": "La Carte",
+      "titlePre": "Faites le plein, ",
+      "titleEm": "de saveurs.",
+      "subtitle": "Sandwichs libanais, burgers, wings et mezzés, sur place, à emporter ou en livraison. Chaque menu comprend des frites, une sauce et une boisson."
+    },
+    "categoriesLabel": "Rubriques de la carte",
+    "categoryLabels": {
+      "sandwichs": "Sandwichs",
+      "burgers": "Burgers",
+      "wings": "Wings",
+      "falafel": "Falafels & mezzés",
+      "cotes": "À côté & boissons"
+    },
+    "filters": {
+      "vegetarian": "Végétarien"
+    },
+    "empty": {
+      "filtered": "Pas de plat végétarien dans cette rubrique."
+    },
+    "priceOnSite": "Prix en boutique",
+    "from": "dès {{price}}",
+    "menuLabel": "En menu",
+    "notes": {
+      "menu": "En menu : avec des frites, une sauce et une boisson.",
+      "wings": "Trois recettes pour vos wings : 961, Garlic love et Barbecue chill."
+    },
+    "legal": "Prix TTC, donnés à titre indicatif et susceptibles d'évoluer. Une allergie ? Signalez-la à l'équipe avant de commander.",
+    "dishes": {
+      "sandwichs": {
+        "shawarma": {
+          "name": "Shawarma poulet",
+          "desc": "De la broche au pain libanais, avec la sauce maison."
+        },
+        "shishTaouk": {
+          "name": "Shish taouk",
+          "desc": "Poulet mariné et grillé, roulé dans le pain libanais."
+        },
+        "caesar": {
+          "name": "Chicken Caesar wrap",
+          "desc": "Le classique Caesar, version wrap."
+        },
+        "veggy": {
+          "name": "Veggy wrap",
+          "desc": "Wrap aux falafels, 100 % végétarien."
+        },
+        "king961": {
+          "name": "King 961",
+          "desc": "Le shawarma n°1 : shawarma, frites, cornichons, sauce à l'ail et pain libanais."
+        },
+        "sandwichXl": {
+          "name": "Sandwich XL",
+          "desc": "Même goût, même plaisir… mais en beaucoup plus grand."
+        }
+      },
+      "burgers": {
+        "burger961": {
+          "name": "961 Burger",
+          "desc": "Le burger signature de la maison, monté étape par étape."
+        },
+        "libanais": {
+          "name": "Burger à la libanaise",
+          "desc": "Viande aux épices orientales, coleslaw et sauce maison."
+        },
+        "doublePatty": {
+          "name": "Double Patty",
+          "desc": "Deux steaks bien juteux et du fromage fondant."
+        }
+      },
+      "wings": {
+        "wings961": {
+          "name": "961 Wings",
+          "desc": "Au choix : 961, Garlic love ou Barbecue chill."
+        },
+        "openWings": {
+          "name": "Open Wings à volonté",
+          "desc": "Certains soirs, sur réservation au 03 63 66 23 22. Dates annoncées sur Instagram."
+        }
+      },
+      "falafel": {
+        "falafel": {
+          "name": "Falafels",
+          "desc": "Croustillants à l'extérieur, fondants à l'intérieur."
+        },
+        "hommos": {
+          "name": "Hommos",
+          "desc": "Un morceau de pain, une bonne dose de hommos."
+        },
+        "assietteTaouk": {
+          "name": "Assiette Shish Taouk",
+          "desc": "Poulet mariné et grillé, frites dorées, salade fraîche, hommos et sauce à l'ail maison."
+        }
+      },
+      "cotes": {
+        "frites": {
+          "name": "Frites"
+        },
+        "canette": {
+          "name": "Canette"
+        },
+        "eau": {
+          "name": "Eau 50 cl"
+        }
+      }
+    }
+  },
+  "infos": {
+    "find": {
+      "eyebrow": "Infos pratiques",
+      "titlePre": "Bienvenue ",
+      "titleEm": "à bord."
+    },
+    "about": {
+      "eyebrow": "À propos",
+      "titlePre": "Le Liban, ",
+      "titleEm": "à Lille.",
+      "p1": "Route 961, c'est la street food libanaise version Lille : des sandwichs généreux, des burgers, des wings et des falafels, servis avec le sourire et une sauce signature faite maison.",
+      "p2": "On passe pour une petite faim, on reste pour la meilleure pause de la journée. Sur place, à emporter ou en livraison, chaque commande prend la même direction.",
+      "quote": "Get your hands dirty.",
+      "imageAlt": "Deux amies partagent leurs wraps chez Route 961"
+    },
+    "instagram": {
+      "titlePre": "En direct ",
+      "titleEm": "de la route.",
+      "subtitle": "Nouveautés, soirées Open Wings et coulisses : tout passe d'abord par Instagram.",
+      "postAlt": "Publication Instagram de Route 961, n°{{n}}",
+      "follow": "Suivre @route961.fr"
+    },
+    "faq": {
+      "eyebrow": "Questions fréquentes",
+      "titlePre": "Avant de ",
+      "titleEm": "prendre la route.",
+      "items": [
+        {
+          "q": "Quels sont vos horaires ?",
+          "a": "Le lundi de 19h à 22h30. Du mardi au samedi de 12h à 15h et de 19h à 23h. Le dimanche de 12h à 15h et de 19h à 22h30."
+        },
+        {
+          "q": "Comment venir ?",
+          "a": "Nous sommes au 40 place de la Nouvelle Aventure, à Lille, à deux pas du métro Gambetta (ligne 1)."
+        },
+        {
+          "q": "Faut-il réserver ?",
+          "a": "Non, passez quand vous voulez, sur place ou à emporter. Seules les soirées Open Wings se font sur réservation, par téléphone au 03 63 66 23 22."
+        },
+        {
+          "q": "Vous livrez ?",
+          "a": "Oui, sur Deliveroo et Uber Eats."
+        },
+        {
+          "q": "Y a-t-il des plats végétariens ?",
+          "a": "Oui : le Veggy wrap aux falafels, la portion de falafels, le hommos et les frites."
+        },
+        {
+          "q": "Qu'y a-t-il dans un menu ?",
+          "a": "Votre sandwich ou votre burger, avec des frites, une sauce et une boisson."
+        },
+        {
+          "q": "C'est quoi, les soirées Open Wings ?",
+          "a": "Des soirées wings à volonté à 18 € par personne, en deux services (19h–20h30 et 21h–22h30), uniquement sur réservation. Les dates sont annoncées sur Instagram."
+        }
+      ]
+    }
+  }
+}
