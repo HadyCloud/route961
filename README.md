@@ -18,7 +18,7 @@ Il faut Node.js 20 ou plus récent.
 npm install
 npm run local
 ```
-Ouvre http://localhost:8787 : c'est le build de production, servi par le moteur Cloudflare Workers en local (wrangler).
+Ouvre http://127.0.0.1:8787 et laisse le terminal ouvert pendant que tu navigues. C'est le build de production, servi par le moteur Cloudflare Workers en local (wrangler).
 
 Pour modifier le code avec rechargement automatique : `npm run dev` puis http://localhost:3000 (ou le port affiché).
 

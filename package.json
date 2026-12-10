@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "serve": "wrangler dev --port 8787",
+    "serve": "wrangler dev --ip 127.0.0.1 --port 8787",
     "local": "npm run build && npm run serve",
     "deploy": "npm run build && wrangler deploy"
   },
