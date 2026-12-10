@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Ornament, SectionHead, useReveal, Arch, BUSINESS } from "@/components/brand";
+import { SectionHead, useReveal, Arch, BUSINESS } from "@/components/brand";
 import { SITE_URL } from "@/lib/site";
 import { useDetectedLanguage } from "@/i18n";
 import catSandwichs from "@/assets/img/cat-sandwichs.webp";
@@ -127,9 +127,8 @@ function CartePage() {
   const { cat } = Route.useSearch();
   const initial = CATEGORIES.some((c) => c.id === cat) ? (cat as string) : CATEGORIES[0].id;
   const [active, setActive] = useState<string>(initial);
-  const [veggieOnly, setVeggieOnly] = useState(false);
   const current = CATEGORIES.find((c) => c.id === active)!;
-  const dishes = current.dishes.filter((d) => !veggieOnly || d.vegetarian);
+  const dishes = current.dishes;
   const ref = useReveal();
   const dishName = (categoryId: string, key: string) => t(`carte.dishes.${categoryId}.${key}.name`);
   const dishDesc = (categoryId: string, key: string) => t(`carte.dishes.${categoryId}.${key}.desc`, { defaultValue: "" });
@@ -237,29 +236,12 @@ function CartePage() {
 
           {/* Content */}
           <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <span className="num-chip text-base self-center">{current.num}</span>
-                <h2 className="display text-5xl sm:text-6xl text-[color:var(--cream)]">{t(`carte.categoryLabels.${current.id}`)}</h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setVeggieOnly((v) => !v)}
-                aria-pressed={veggieOnly}
-                className={`rounded-full border px-3 py-1.5 font-[family-name:var(--font-label)] font-medium text-[0.62rem] uppercase tracking-[0.14em] transition-colors ${
-                  veggieOnly
-                    ? "border-[color:var(--cream)] bg-[color:var(--sand-15)] text-white"
-                    : "border-[color:var(--line)] text-[color:var(--cream)]/75 hover:border-[color:var(--cream)]"
-                }`}
-              >
-                {t("carte.filters.vegetarian")}
-              </button>
+            <div className="flex items-center gap-4">
+              <span className="num-chip text-base self-center">{current.num}</span>
+              <h2 className="display text-5xl sm:text-6xl text-[color:var(--cream)]">{t(`carte.categoryLabels.${current.id}`)}</h2>
             </div>
-            <Ornament className="mt-6 justify-start" />
 
-            {dishes.length === 0 ? (
-              <p className="mt-8 text-[color:var(--cream)]/65">{t("carte.empty.filtered")}</p>
-            ) : current.kind === "food" ? (
+            {current.kind === "food" ? (
               <div className="mt-8 grid sm:grid-cols-2 gap-x-10 gap-y-10">
                 {dishes.map((d) => {
                   const name = dishName(current.id, d.key);

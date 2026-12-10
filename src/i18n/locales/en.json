@@ -115,8 +115,9 @@
       "imageAlt": "A wing dipped in sauce above a basket of Route 961 wings"
     },
     "reviews": {
-      "eyebrow": "What people say",
-      "suffix": "from {{count}} reviews",
+      "titlePre": "You're ",
+      "titleEm": "adorable.",
+      "count": "{{count}} Google reviews",
       "subtitle": "Google reviews quoted as written, in their authors' own language."
     },
     "find": {
@@ -143,9 +144,6 @@
     },
     "filters": {
       "vegetarian": "Vegetarian"
-    },
-    "empty": {
-      "filtered": "No vegetarian dish in this section."
     },
     "priceOnSite": "Price in store",
     "from": "from {{price}}",

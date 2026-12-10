@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Arch, Ornament, SectionHead, BUSINESS, FindUs, useReveal } from "@/components/brand";
+import { Arch, SectionHead, BUSINESS, FindUs, useReveal } from "@/components/brand";
 import { SITE_URL } from "@/lib/site";
 import { useDetectedLanguage } from "@/i18n";
 import storyPartage from "@/assets/img/story-partage.webp";
@@ -55,7 +55,6 @@ function InfosPage() {
             <h2 className="display mt-4 text-5xl sm:text-6xl text-[color:var(--cream)]">
               {t("infos.about.titlePre")}<em>{t("infos.about.titleEm")}</em>
             </h2>
-            <Ornament className="mt-6 justify-start" />
             <div className="mt-6 space-y-4 text-[color:var(--cream)]/85 leading-relaxed">
               <p>{t("infos.about.p1")}</p>
               <p>{t("infos.about.p2")}</p>

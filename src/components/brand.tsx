@@ -41,15 +41,6 @@ export function Wordmark({ className = "", tag = true }: { className?: string; t
   );
 }
 
-/* ---------- Cedar (the flag's tree) used inside the ornament ---------- */
-export function Cedar({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" className={className} aria-hidden fill="currentColor">
-      <path d="M12 1.5l3.2 4.3h-1.7l4.1 4.6h-2.9l5.3 5.6H13v6.5h-2v-6.5H4l5.3-5.6H6.4l4.1-4.6H8.8z" />
-    </svg>
-  );
-}
-
 /* ---------- Eyebrow + title block ---------- */
 export function SectionHead({
   eyebrow,
@@ -70,18 +61,9 @@ export function SectionHead({
       <h2 className={`display mt-4 text-4xl sm:text-5xl md:text-6xl ${light ? "text-[color:var(--ink)]" : "text-[color:var(--cream)]"}`}>
         {title}
       </h2>
-      <Ornament className={`mt-6 ${align === "start" ? "justify-start" : ""}`} light={light} />
       {children ? (
         <div className={`mt-6 ${light ? "text-[color:var(--ink)]/75" : "text-[color:var(--cream)]/80"}`}>{children}</div>
       ) : null}
-    </div>
-  );
-}
-
-export function Ornament({ className = "", light = false }: { className?: string; light?: boolean }) {
-  return (
-    <div className={`ornament ${light ? "on-light" : ""} ${className}`} aria-hidden>
-      <i />
     </div>
   );
 }
@@ -197,7 +179,7 @@ function ScooterIcon() {
 }
 
 /* ---------- Find us: map + a clean info card ---------- */
-export function FindUs({ eyebrow, titlePre, titleEm, className = "" }: { eyebrow: string; titlePre: string; titleEm: string; className?: string }) {
+export function FindUs({ eyebrow, titlePre, titleEm, tone = "deep", className = "" }: { eyebrow: string; titlePre: string; titleEm: string; tone?: "deep" | "wine"; className?: string }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const [today, setToday] = useState<number | null>(null);
@@ -206,11 +188,10 @@ export function FindUs({ eyebrow, titlePre, titleEm, className = "" }: { eyebrow
     days.length > 1 ? `${t(`daysShort.${days[0]}`)}–${t(`daysShort.${days[days.length - 1]}`)}` : t(`daysShort.${days[0]}`);
 
   return (
-    <section className={`find bg-check-deep ${className}`}>
+    <section className={`find ${tone === "deep" ? "bg-check-deep" : "bg-check"} ${className}`}>
       <div className="shead">
         <span className="eyebrow">{eyebrow}</span>
         <h2>{titlePre}<em>{titleEm}</em></h2>
-        <Ornament className="mt-6" />
       </div>
       <div className="find-in">
         <div className="find-map">
@@ -219,43 +200,41 @@ export function FindUs({ eyebrow, titlePre, titleEm, className = "" }: { eyebrow
         </div>
 
         <div className="find-card">
-          <div className="find-item">
-            <span className="find-k"><i />{t("labels.address")}</span>
-            <address className="find-v not-italic">
-              <bdi>{BUSINESS.street}</bdi><br /><bdi>{BUSINESS.city}</bdi>
-            </address>
-            <span className="find-metro"><b>M</b>{t("common.metro")}</span>
-          </div>
-
-          <div className="find-item">
-            <span className="find-k"><i />{t("labels.hours")}</span>
-            <div className="find-hours">
-              {hourGroups().map((g) => (
-                <div key={g.days.join("-")} className={`find-hrow ${today !== null && g.days.includes(today) ? "today" : ""}`}>
-                  <span>{dayLabel(g.days)}</span>
-                  {g.hours.length ? <span dir="ltr">{fmtDay(g.days[0], lang)}</span> : <em>{t("status.closedAllDay")}</em>}
-                </div>
-              ))}
+          <div className="find-grid">
+            <div className="find-item">
+              <span className="find-k"><i />{t("labels.address")}</span>
+              <address className="find-v not-italic">
+                <bdi>{BUSINESS.street}</bdi><br /><bdi>{BUSINESS.city}</bdi>
+              </address>
+              <span className="find-metro"><b>M</b>{t("common.metro")}</span>
             </div>
-          </div>
-
-          <div className="find-item">
-            <span className="find-k"><i />{t("labels.phone")}</span>
-            <a className="find-v" href={BUSINESS.phoneHref} dir="ltr">{BUSINESS.phone}</a>
-          </div>
-
-          <div className="find-item">
-            <span className="find-k"><i />{t("labels.social")}</span>
-            <a className="find-link" href={BUSINESS.instagramUrl} target="_blank" rel="noreferrer">
-              <InstagramIcon /><span dir="ltr">{BUSINESS.instagram}</span>
-            </a>
-          </div>
-
-          <div className="find-item">
-            <span className="find-k"><i />{t("labels.delivery")}</span>
-            <a className="find-link" href={BUSINESS.deliveryUrl} target="_blank" rel="noreferrer">
-              <ScooterIcon /><span>Deliveroo</span>
-            </a>
+            <div className="find-item">
+              <span className="find-k"><i />{t("labels.phone")}</span>
+              <a className="find-v" href={BUSINESS.phoneHref} dir="ltr">{BUSINESS.phone}</a>
+            </div>
+            <div className="find-item find-wide">
+              <span className="find-k"><i />{t("labels.hours")}</span>
+              <div className="find-hours">
+                {hourGroups().map((g) => (
+                  <div key={g.days.join("-")} className={`find-hrow ${today !== null && g.days.includes(today) ? "today" : ""}`}>
+                    <span>{dayLabel(g.days)}</span>
+                    {g.hours.length ? <span dir="ltr">{fmtDay(g.days[0], lang)}</span> : <em>{t("status.closedAllDay")}</em>}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="find-item">
+              <span className="find-k"><i />{t("labels.social")}</span>
+              <a className="find-link" href={BUSINESS.instagramUrl} target="_blank" rel="noreferrer">
+                <InstagramIcon /><span dir="ltr">{BUSINESS.instagram}</span>
+              </a>
+            </div>
+            <div className="find-item">
+              <span className="find-k"><i />{t("labels.delivery")}</span>
+              <a className="find-link" href={BUSINESS.deliveryUrl} target="_blank" rel="noreferrer">
+                <ScooterIcon /><span>Deliveroo</span>
+              </a>
+            </div>
           </div>
 
           <OpenStatus className="status-bar" />

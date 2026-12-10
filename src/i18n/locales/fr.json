@@ -115,8 +115,9 @@
       "imageAlt": "Une wing trempée dans la sauce au-dessus d'un panier de wings Route 961"
     },
     "reviews": {
-      "eyebrow": "Ils en parlent",
-      "suffix": "sur {{count}} avis",
+      "titlePre": "Vous êtes ",
+      "titleEm": "adorables.",
+      "count": "{{count}} avis Google",
       "subtitle": "Des avis Google cités tels quels, dans la langue de leurs auteurs."
     },
     "find": {
@@ -143,9 +144,6 @@
     },
     "filters": {
       "vegetarian": "Végétarien"
-    },
-    "empty": {
-      "filtered": "Pas de plat végétarien dans cette rubrique."
     },
     "priceOnSite": "Prix en boutique",
     "from": "dès {{price}}",

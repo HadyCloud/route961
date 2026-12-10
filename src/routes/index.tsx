@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation } from "react-i18next";
-import { Arch, Ornament, SectionHead, Stars, BUSINESS, OpenStatus, FindUs, Wordmark, useReveal } from "@/components/brand";
+import { Arch, SectionHead, Stars, BUSINESS, OpenStatus, FindUs, Wordmark, useReveal } from "@/components/brand";
 import { REVIEWS } from "@/data/reviews";
 import { SITE_URL } from "@/lib/site";
 import { useDetectedLanguage } from "@/i18n";
@@ -103,12 +103,16 @@ function useHeroScroll() {
 
 function ReviewCard({ name, body, lang }: { name: string; body: string; lang: string }) {
   return (
-    <figure className="w-[260px] sm:w-[380px] shrink-0 rounded-[24px] bg-white border border-[color:var(--ink)]/10 p-6 sm:p-7 shadow-[0_14px_30px_-22px_rgba(26,16,18,0.45)]" dir="auto">
-      <Stars className="text-[color:var(--red)]" />
-      <blockquote lang={lang} className="mt-3 text-[1.05rem] sm:text-lg text-[color:var(--ink)] leading-snug line-clamp-4 font-normal">
-        « {body} »
+    <figure className="review-card" dir="auto">
+      <blockquote lang={lang} className="line-clamp-3 min-h-[4.65em] leading-relaxed">
+        <span aria-hidden className="text-[color:var(--red)]">«&nbsp;</span>
+        {body}
+        <span aria-hidden className="text-[color:var(--red)]">&nbsp;»</span>
       </blockquote>
-      <figcaption className="mt-4 eyebrow !text-[color:var(--red)] !tracking-[0.25em]">{name} · Google</figcaption>
+      <figcaption className="mt-4 flex items-center justify-between gap-3">
+        <span className="font-[family-name:var(--font-label)] font-semibold text-[0.68rem] uppercase tracking-[0.2em] text-[color:var(--wine)]">{name}</span>
+        <Stars className="text-[color:var(--red)] text-[0.7rem]" />
+      </figcaption>
     </figure>
   );
 }
@@ -143,7 +147,6 @@ function Index() {
           <div className="hero-in mt-4 font-[family-name:var(--font-script)] text-[2.1rem] sm:text-[2.8rem] text-[color:var(--sand)] leading-none" style={{ animationDelay: "340ms" }}>
             {t("home.hero.script")}
           </div>
-          <div className="hero-in" style={{ animationDelay: "440ms" }}><Ornament className="mt-7" /></div>
           <div className="hero-in mt-10 flex flex-wrap gap-4 justify-center" style={{ animationDelay: "540ms" }}>
             <Link to="/carte" className="btn btn-red">{t("home.hero.ctaMenu")}</Link>
             <a href={BUSINESS.deliveryUrl} target="_blank" rel="noreferrer" className="btn btn-outline">{t("home.hero.ctaOrder")}</a>
@@ -163,7 +166,6 @@ function Index() {
             <h2 className="display mt-4 text-5xl sm:text-6xl text-[color:var(--cream)]">
               {t("home.maison.title1")}<br /><em>{t("home.maison.title2")}</em>
             </h2>
-            <Ornament className="mt-6 justify-start" />
             <div className="mt-6 space-y-4 text-[color:var(--cream)]/85 leading-relaxed">
               <p>{t("home.maison.p1")}</p>
               <p>{t("home.maison.p2")}</p>
@@ -268,21 +270,31 @@ function Index() {
         </div>
       </section>
 
-      {/* ---------- REVIEWS (cream) ---------- */}
-      <section className="py-14 sm:py-20 bg-[color:var(--paper)] text-[color:var(--ink)]">
-        <div className="text-center px-5">
-          <div className="eyebrow !text-[color:var(--red)]">{t("home.reviews.eyebrow")}</div>
-          <h2 className="display mt-4 text-5xl sm:text-7xl text-[color:var(--ink)]">
-            <span dir="ltr">{BUSINESS.rating}<span className="text-[color:var(--red)]">/5</span></span>{" "}
-            <em className="!text-[color:var(--red)]">{t("home.reviews.suffix", { count: Number(BUSINESS.reviewCount) })}</em>
-          </h2>
-          <Ornament className="mt-6" light />
-          <p className="mt-6 text-[color:var(--ink)]/70 max-w-lg mx-auto">{t("home.reviews.subtitle")}</p>
-          <a href={BUSINESS.googleReviewUrl} target="_blank" rel="noreferrer" className="btn btn-outline-red mt-8">
-            {t("common.reviewButton")}
-          </a>
+      {/* ---------- REVIEWS ---------- */}
+      <section className="py-14 sm:py-20 bg-check-deep">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 grid md:grid-cols-[1fr_auto] gap-8 md:gap-14 items-end">
+          <div className="rise">
+            <h2 className="display text-5xl sm:text-7xl text-[color:var(--cream)]">
+              {t("home.reviews.titlePre")}<em>{t("home.reviews.titleEm")}</em>
+            </h2>
+            <p className="mt-4 max-w-md text-[color:var(--cream)]/70">{t("home.reviews.subtitle")}</p>
+          </div>
+          <div className="rise flex flex-wrap items-center gap-4 md:justify-end">
+            <div className="rating-box" role="img" aria-label={`${BUSINESS.rating}/5, ${t("home.reviews.count", { count: Number(BUSINESS.reviewCount) })}`}>
+              <span className="rating-score" dir="ltr" aria-hidden>{BUSINESS.rating}<small>/5</small></span>
+              <span className="flex flex-col gap-1" aria-hidden>
+                <span className="text-[color:var(--sand)] tracking-[0.18em] text-sm">★★★★★</span>
+                <span className="font-[family-name:var(--font-label)] font-medium text-[0.66rem] uppercase tracking-[0.2em] text-white/90">
+                  {t("home.reviews.count", { count: Number(BUSINESS.reviewCount) })}
+                </span>
+              </span>
+            </div>
+            <a href={BUSINESS.googleReviewUrl} target="_blank" rel="noreferrer" className="btn btn-cream">
+              {t("common.reviewButton")} <span aria-hidden className="rtl:rotate-180">→</span>
+            </a>
+          </div>
         </div>
-        <div className="mt-10 space-y-6">
+        <div className="mt-10 space-y-4">
           <div className="reviews-row">
             <div className="reviews-track">
               {rowA.concat(rowA).map((r, i) => <ReviewCard key={`a-${i}`} {...r} />)}
@@ -297,7 +309,7 @@ function Index() {
       </section>
 
       {/* ---------- ADDRESS + MAP ---------- */}
-      <FindUs eyebrow={t("home.find.eyebrow")} titlePre={t("home.find.titlePre")} titleEm={t("home.find.titleEm")} />
+      <FindUs eyebrow={t("home.find.eyebrow")} titlePre={t("home.find.titlePre")} titleEm={t("home.find.titleEm")} tone="wine" />
     </div>
   );
 }

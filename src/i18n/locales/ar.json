@@ -115,8 +115,9 @@
       "imageAlt": "قطعة وينغز تُغمس في الصلصة فوق سلة وينغز من Route 961"
     },
     "reviews": {
-      "eyebrow": "ماذا يقولون عنا",
-      "suffix": "من {{count}} تقييمًا",
+      "titlePre": "أنتم ",
+      "titleEm": "رائعون.",
+      "count": "{{count}} تقييمًا على Google",
       "subtitle": "تقييمات Google كما كتبها أصحابها وبلغتهم."
     },
     "find": {
@@ -143,9 +144,6 @@
     },
     "filters": {
       "vegetarian": "نباتي"
-    },
-    "empty": {
-      "filtered": "لا توجد أطباق نباتية في هذا القسم."
     },
     "priceOnSite": "السعر في المطعم",
     "from": "ابتداءً من {{price}}",

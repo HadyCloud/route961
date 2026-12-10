@@ -330,35 +330,6 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
 }
 .btn-outline-red:hover { background: rgba(193,18,31,0.07); }
 
-/* ---------- Ornament: a road line, dashes · dot · dashes ---------- */
-.ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  --dash: var(--sand);
-}
-.ornament::before, .ornament::after {
-  content: "";
-  width: 3.6rem;
-  height: 2px;
-  background: repeating-linear-gradient(90deg, var(--dash) 0 10px, transparent 10px 18px);
-  background-size: 18px 2px;
-  animation: road 1.6s linear infinite;
-}
-.ornament::after { animation-direction: reverse; }
-.ornament i {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: var(--red-bright);
-  box-shadow: 0 0 0 4px rgba(224,32,47,0.25);
-}
-.ornament.on-light { --dash: rgba(26,16,18,0.35); }
-.ornament.justify-start::before { display: none; }
-@keyframes road { to { background-position: 18px 0; } }
-@media (prefers-reduced-motion: reduce) { .ornament::before, .ornament::after { animation: none; } }
-
 /* ---------- Hairline dividers ---------- */
 .hairline { border-top: 1px solid var(--line); }
 .hairline-b { border-bottom: 1px solid var(--line); }
@@ -426,10 +397,37 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
 .reviews-row { overflow: hidden; direction: ltr; }
 .reviews-track {
   display: inline-flex;
-  gap: 2.5rem;
+  align-items: flex-start;
+  gap: 14px;
   animation: ticker 70s linear infinite;
-  padding-left: 2.5rem;
+  padding-left: 14px;
 }
+.review-card {
+  width: 16rem;
+  flex-shrink: 0;
+  padding: 20px 20px 18px;
+  border-radius: 22px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+@media (min-width: 768px) { .review-card { width: 22rem; padding: 24px 24px 20px; font-size: 1.02rem; } }
+.rating-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px 14px 20px;
+  border-radius: 0 28px 0 28px;
+  background: var(--red);
+  color: #fff;
+}
+.rating-score {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.9rem;
+  line-height: 1;
+}
+.rating-score small { font-size: 0.45em; opacity: 0.75; margin-left: 2px; }
 .reviews-track.rev { animation-name: ticker-rev; animation-duration: 80s; }
 .reviews-row:hover .reviews-track { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
@@ -536,7 +534,7 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
 
 /* ---------- Nous trouver (find us) ---------- */
 .find {
-  padding: 72px 5vw;
+  padding: 56px 5vw;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -548,10 +546,10 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
 }
 .find-in {
   max-width: 1160px;
-  margin: 48px auto 0;
+  margin: 34px auto 0;
   display: grid;
-  grid-template-columns: 1.02fr .98fr;
-  gap: 64px;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
   align-items: stretch;
 }
 .find-map {
@@ -559,7 +557,7 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
   overflow: hidden;
   border: 3px solid var(--cream);
   border-radius: 28px;
-  min-height: 400px;
+  min-height: 340px;
   box-shadow: 12px 12px 0 0 var(--red);
 }
 .find-map iframe {
@@ -600,14 +598,16 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
 .find-card {
   display: flex;
   flex-direction: column;
-  gap: 26px;
-  padding: 40px 44px;
+  gap: 20px;
+  padding: 30px 34px;
   border-radius: 28px;
   background: rgba(247,235,221,0.05);
   border: 1px solid var(--line-soft);
   backdrop-filter: blur(2px);
 }
-.find-item { display: flex; flex-direction: column; gap: 10px; }
+.find-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 20px 28px; }
+.find-wide { grid-column: 1 / -1; }
+.find-item { display: flex; flex-direction: column; gap: 8px; }
 .find-k {
   display: inline-flex;
   align-items: center;
@@ -620,14 +620,14 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
   color: var(--sand);
 }
 .find-k i {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--red-bright);
-  box-shadow: 0 0 0 3px rgba(224,32,47,0.25);
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--sand);
+  opacity: .7;
 }
 .find-v {
   font-family: var(--font-body);
-  font-size: 19px;
-  line-height: 1.45;
+  font-size: 17px;
+  line-height: 1.4;
   color: var(--cream);
   text-decoration: none;
   align-self: flex-start;
@@ -652,13 +652,13 @@ a.find-v:hover { color: #fff; }
   background: var(--red); color: #fff;
   font-family: var(--font-display); font-weight: 600; font-size: 11px; letter-spacing: 0;
 }
-.find-hours { display: flex; flex-direction: column; gap: 8px; }
+.find-hours { display: flex; flex-direction: column; gap: 4px; }
 .find-hrow {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 18px;
-  font-size: 18px;
+  font-size: 17px;
   color: var(--cream);
   opacity: .78;
 }
@@ -684,7 +684,7 @@ a.find-v:hover { color: #fff; }
 .status-pill.status-bar {
   display: flex;
   width: 100%;
-  padding: 16px 22px;
+  padding: 12px 20px;
   gap: 12px;
   border-radius: 999px;
   background: var(--ink);
@@ -712,7 +712,8 @@ a.find-v:hover { color: #fff; }
 }
 .find-more:hover { color: #fff; border-color: var(--red-bright); }
 @media (max-width: 560px) {
-  .find-card { padding: 28px 22px; gap: 22px; }
+  .find-card { padding: 24px 20px; gap: 18px; }
+  .find-grid { grid-template-columns: 1fr; gap: 18px; }
   .find-hrow { font-size: 16px; gap: 12px; }
   .find-v { font-size: 17px; }
 }
