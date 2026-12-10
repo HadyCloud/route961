@@ -208,7 +208,6 @@ function Index() {
       {/* ---------- VOTRE ENVIE, 4 catégories ---------- */}
       <section className="py-14 sm:py-20 px-5 sm:px-8">
         <SectionHead
-          eyebrow={t("home.cravings.eyebrow")}
           title={<>{t("home.cravings.titlePre")}<em>{t("home.cravings.titleEm")}</em></>}
         />
         <div className="mx-auto max-w-7xl mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12 sm:gap-10">
@@ -267,7 +266,6 @@ function Index() {
                 {t("home.openWings.ctaFollow")}
               </a>
             </div>
-            <p className="mt-6 text-sm text-white/75">{t("home.openWings.note")}</p>
           </div>
         </div>
       </section>
@@ -280,7 +278,6 @@ function Index() {
             <h2 className="display text-5xl sm:text-7xl text-[color:var(--cream)]">
               {t("home.reviews.titlePre")}<em>{t("home.reviews.titleEm")}</em>
             </h2>
-            <p className="mt-4 max-w-md text-[color:var(--cream)]/70">{t("home.reviews.subtitle")}</p>
           </div>
           <div className="rise flex flex-wrap items-center gap-4 md:justify-end">
             <div className="rating-box" role="img" aria-label={`${BUSINESS.rating}/5, ${t("home.reviews.count", { count: Number(BUSINESS.reviewCount) })}`}>
@@ -312,7 +309,7 @@ function Index() {
       </section>
 
       {/* ---------- ADDRESS + MAP ---------- */}
-      <FindUs eyebrow={t("home.find.eyebrow")} titlePre={t("home.find.titlePre")} titleEm={t("home.find.titleEm")} tone="wine" />
+      <FindUs titlePre={t("home.find.titlePre")} titleEm={t("home.find.titleEm")} tone="wine" />
     </div>
   );
 }

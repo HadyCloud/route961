@@ -56,7 +56,7 @@ export function SectionHead({
   light = false,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   align?: "center" | "start";
   light?: boolean;
@@ -64,8 +64,8 @@ export function SectionHead({
 }) {
   return (
     <div className={align === "center" ? "text-center mx-auto max-w-2xl" : "max-w-2xl"}>
-      <div className={`eyebrow ${light ? "!text-[color:var(--red)]" : ""}`}>{eyebrow}</div>
-      <h2 className={`display mt-4 text-4xl sm:text-5xl md:text-6xl ${light ? "text-[color:var(--ink)]" : "text-[color:var(--cream)]"}`}>
+      {eyebrow ? <div className={`eyebrow ${light ? "!text-[color:var(--red)]" : ""}`}>{eyebrow}</div> : null}
+      <h2 className={`display ${eyebrow ? "mt-4" : ""} text-4xl sm:text-5xl md:text-6xl ${light ? "text-[color:var(--ink)]" : "text-[color:var(--cream)]"}`}>
         {title}
       </h2>
       {children ? (
@@ -199,7 +199,7 @@ export function FindUs({ eyebrow, titlePre, titleEm, tone = "deep", className = 
       <Watermark />
       {titlePre ? (
         <div className="shead">
-          <span className="eyebrow">{eyebrow}</span>
+          {eyebrow ? <span className="eyebrow">{eyebrow}</span> : null}
           <h2>{titlePre}<em>{titleEm}</em></h2>
         </div>
       ) : null}

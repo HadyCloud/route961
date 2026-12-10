@@ -86,7 +86,6 @@
       "imageAlt": "Deux wraps Route 961 trinquent devant des affiches de voyage du Liban"
     },
     "cravings": {
-      "eyebrow": "Votre envie",
       "titlePre": "Quatre envies, ",
       "titleEm": "zéro détour."
     },
@@ -111,17 +110,14 @@
       ],
       "ctaCall": "Réserver",
       "ctaFollow": "Les dates sur Instagram",
-      "note": "Les prochaines soirées sont annoncées sur Instagram.",
       "imageAlt": "Une wing trempée dans la sauce au-dessus d'un panier de wings Route 961"
     },
     "reviews": {
       "titlePre": "Vous êtes ",
       "titleEm": "adorables.",
-      "count": "{{count}} avis Google",
-      "subtitle": "Des avis Google cités tels quels, dans la langue de leurs auteurs."
+      "count": "{{count}} avis Google"
     },
     "find": {
-      "eyebrow": "Nous trouver",
       "titlePre": "Faites un ",
       "titleEm": "petit détour.",
       "mapTitle": "Plan d'accès, Route 961, Lille"
@@ -131,8 +127,7 @@
     "header": {
       "eyebrow": "La Carte",
       "titlePre": "Faites le plein, ",
-      "titleEm": "de saveurs.",
-      "subtitle": "Sandwichs libanais, burgers, wings et mezzés, sur place, à emporter ou en livraison. Chaque menu comprend des frites, une sauce et une boisson."
+      "titleEm": "de saveurs."
     },
     "categoriesLabel": "Rubriques de la carte",
     "categoryLabels": {

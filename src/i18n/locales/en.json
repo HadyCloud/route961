@@ -86,7 +86,6 @@
       "imageAlt": "Two Route 961 wraps raised in a toast in front of Lebanon travel posters"
     },
     "cravings": {
-      "eyebrow": "Your craving",
       "titlePre": "Four cravings, ",
       "titleEm": "no detour."
     },
@@ -111,17 +110,14 @@
       ],
       "ctaCall": "Book",
       "ctaFollow": "Dates on Instagram",
-      "note": "Upcoming nights are announced on Instagram.",
       "imageAlt": "A wing dipped in sauce above a basket of Route 961 wings"
     },
     "reviews": {
       "titlePre": "You're ",
       "titleEm": "adorable.",
-      "count": "{{count}} Google reviews",
-      "subtitle": "Google reviews quoted as written, in their authors' own language."
+      "count": "{{count}} Google reviews"
     },
     "find": {
-      "eyebrow": "Find us",
       "titlePre": "Take a ",
       "titleEm": "little detour.",
       "mapTitle": "Map, Route 961, Lille"
@@ -131,8 +127,7 @@
     "header": {
       "eyebrow": "The menu",
       "titlePre": "Fill up, ",
-      "titleEm": "on flavour.",
-      "subtitle": "Lebanese sandwiches, burgers, wings and mezze, to eat in, take away or have delivered. Every meal deal comes with fries, a sauce and a drink."
+      "titleEm": "on flavour."
     },
     "categoriesLabel": "Menu sections",
     "categoryLabels": {

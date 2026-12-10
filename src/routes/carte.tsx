@@ -160,9 +160,7 @@ function CartePage() {
         <SectionHead
           eyebrow={t("carte.header.eyebrow")}
           title={<>{t("carte.header.titlePre")}<em>{t("carte.header.titleEm")}</em></>}
-        >
-          <p>{t("carte.header.subtitle")}</p>
-        </SectionHead>
+        />
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           <a href={BUSINESS.deliveryUrl} target="_blank" rel="noreferrer" className="btn btn-red">{t("nav.order")}</a>
           <a href={BUSINESS.googleReviewUrl} target="_blank" rel="noreferrer" className="btn btn-outline">{t("common.reviewButton")}</a>
