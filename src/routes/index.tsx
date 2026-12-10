@@ -96,7 +96,7 @@ function Index() {
         <HeroSlides />
         <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--wine-deep)]/85 via-[color:var(--wine-deep)]/55 to-[color:var(--wine-deep)]/92" />
 
-        <div className="relative z-10 text-center px-6 max-w-4xl py-24">
+        <div className="relative z-10 text-center px-6 max-w-4xl py-16">
           <div className="eyebrow eyebrow-ruled">{t("home.hero.eyebrow")}</div>
           <h1 className="mt-7 flex justify-center">
             <span className="sr-only">Route 961, </span>
@@ -118,7 +118,7 @@ function Index() {
       </section>
 
       {/* ---------- LA MAISON ---------- */}
-      <section className="py-24 sm:py-32 px-5 sm:px-8">
+      <section className="py-14 sm:py-20 px-5 sm:px-8">
         <div className="mx-auto max-w-7xl grid md:grid-cols-2 gap-14 md:gap-24 items-center">
           <div className="rise order-2 md:order-1">
             <div className="eyebrow">{t("home.maison.eyebrow")}</div>
@@ -154,12 +154,12 @@ function Index() {
       </section>
 
       {/* ---------- VOTRE ENVIE, 4 catégories ---------- */}
-      <section className="py-24 sm:py-32 px-5 sm:px-8">
+      <section className="py-14 sm:py-20 px-5 sm:px-8">
         <SectionHead
           eyebrow={t("home.cravings.eyebrow")}
           title={<>{t("home.cravings.titlePre")}<em>{t("home.cravings.titleEm")}</em></>}
         />
-        <div className="mx-auto max-w-7xl mt-16 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 sm:gap-10">
+        <div className="mx-auto max-w-7xl mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 sm:gap-10">
           {CRAVINGS.map((c) => {
             const title = t(`carte.categoryLabels.${c.key}`);
             return (
@@ -183,13 +183,13 @@ function Index() {
             );
           })}
         </div>
-        <div className="text-center mt-16">
+        <div className="text-center mt-10">
           <Link to="/carte" className="btn btn-outline">{t("common.seeFullMenu")}</Link>
         </div>
       </section>
 
       {/* ---------- OPEN WINGS (the red poster) ---------- */}
-      <section className="bg-red py-24 sm:py-28 px-5 sm:px-8 text-white">
+      <section className="bg-red py-14 sm:py-20 px-5 sm:px-8 text-white">
         <div className="mx-auto max-w-6xl grid md:grid-cols-[1fr_1.1fr] gap-14 md:gap-20 items-center">
           <div className="rise">
             <Arch src={openWings} alt={t("home.openWings.imageAlt")} className="aspect-[4/5] max-w-sm mx-auto !border-white" />
@@ -222,7 +222,7 @@ function Index() {
       </section>
 
       {/* ---------- REVIEWS (cream) ---------- */}
-      <section className="py-24 sm:py-32 bg-[color:var(--paper)] text-[color:var(--ink)]">
+      <section className="py-14 sm:py-20 bg-[color:var(--paper)] text-[color:var(--ink)]">
         <div className="text-center px-5">
           <div className="eyebrow !text-[color:var(--red)]">{t("home.reviews.eyebrow")}</div>
           <h2 className="display mt-4 text-5xl sm:text-7xl text-[color:var(--ink)]">
@@ -235,7 +235,7 @@ function Index() {
             {t("common.reviewButton")}
           </a>
         </div>
-        <div className="mt-16 space-y-6">
+        <div className="mt-10 space-y-6">
           <div className="reviews-row">
             <div className="reviews-track">
               {rowA.concat(rowA).map((r, i) => <ReviewCard key={`a-${i}`} {...r} />)}

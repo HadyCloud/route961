@@ -156,7 +156,7 @@ function CartePage() {
   return (
     <div ref={ref} className="bg-check">
       {/* Header */}
-      <section className="pt-20 pb-16 px-5 sm:px-8 text-center hairline-b">
+      <section className="pt-14 pb-10 px-5 sm:px-8 text-center hairline-b">
         <SectionHead
           eyebrow={t("carte.header.eyebrow")}
           title={<>{t("carte.header.titlePre")}<em>{t("carte.header.titleEm")}</em></>}
@@ -169,7 +169,7 @@ function CartePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 sm:px-8 py-16">
+      <section className="mx-auto max-w-7xl px-5 sm:px-8 py-10">
         {/* Mobile photo scroller, sticky so it stays reachable while the dishes scroll */}
         <div
           className="md:hidden sticky top-[70px] z-30 -mx-5 px-5 py-3 flex gap-3 overflow-x-auto bg-[color:var(--wine)] hairline-b"
@@ -258,9 +258,9 @@ function CartePage() {
             <Ornament className="mt-6 justify-start" />
 
             {dishes.length === 0 ? (
-              <p className="mt-12 text-[color:var(--cream)]/65">{t("carte.empty.filtered")}</p>
+              <p className="mt-8 text-[color:var(--cream)]/65">{t("carte.empty.filtered")}</p>
             ) : current.kind === "food" ? (
-              <div className="mt-12 grid sm:grid-cols-2 gap-x-10 gap-y-12">
+              <div className="mt-8 grid sm:grid-cols-2 gap-x-10 gap-y-10">
                 {dishes.map((d) => {
                   const name = dishName(current.id, d.key);
                   const desc = dishDesc(current.id, d.key);
@@ -303,7 +303,7 @@ function CartePage() {
                 })}
               </div>
             ) : (
-              <div className="mt-12 grid sm:grid-cols-2 gap-x-14 gap-y-6">
+              <div className="mt-8 grid sm:grid-cols-2 gap-x-14 gap-y-6">
                 {dishes.map((d) => {
                   const name = dishName(current.id, d.key);
                   const desc = dishDesc(current.id, d.key);
@@ -325,7 +325,7 @@ function CartePage() {
               <p className="mt-10 text-sm text-[color:var(--sand)]">{t(`carte.notes.${current.noteKey}`)}</p>
             ) : null}
 
-            <p className="mt-16 text-xs text-[color:var(--cream)]/55 border-t border-[color:var(--line-soft)] pt-6 leading-relaxed">
+            <p className="mt-10 text-xs text-[color:var(--cream)]/55 border-t border-[color:var(--line-soft)] pt-6 leading-relaxed">
               {t("carte.legal")}
             </p>
           </div>

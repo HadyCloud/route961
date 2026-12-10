@@ -74,7 +74,7 @@ function InfosPage() {
       </section>
 
       {/* À propos */}
-      <section className="py-24 sm:py-32 px-5 sm:px-8">
+      <section className="py-14 sm:py-20 px-5 sm:px-8">
         <div className="mx-auto max-w-7xl grid md:grid-cols-2 gap-14 md:gap-24 items-center">
           <div className="rise">
             <Arch src={storyPartage} alt={t("infos.about.imageAlt")} className="aspect-[4/5] max-w-md mx-auto" />
@@ -95,14 +95,14 @@ function InfosPage() {
       </section>
 
       {/* Instagram */}
-      <section className="py-24 sm:py-28 px-5 sm:px-8 bg-check-deep hairline hairline-b">
+      <section className="py-14 sm:py-20 px-5 sm:px-8 bg-check-deep hairline hairline-b">
         <SectionHead
           eyebrow={`Instagram · ${BUSINESS.instagram}`}
           title={<>{t("infos.instagram.titlePre")}<em>{t("infos.instagram.titleEm")}</em></>}
         >
           <p>{t("infos.instagram.subtitle")}</p>
         </SectionHead>
-        <div className="mx-auto max-w-6xl mt-14 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div className="mx-auto max-w-6xl mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
           {IG_MEDIA.map((src, i) => (
             <a
               key={src}
@@ -127,9 +127,9 @@ function InfosPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-24 sm:py-28 px-5 sm:px-8">
+      <section className="py-14 sm:py-20 px-5 sm:px-8">
         <SectionHead eyebrow={t("infos.faq.eyebrow")} title={<>{t("infos.faq.titlePre")}<em>{t("infos.faq.titleEm")}</em></>} />
-        <div className="mx-auto max-w-3xl mt-14">
+        <div className="mx-auto max-w-3xl mt-10">
           {faq.map((f, i) => {
             const open = openIdx === i;
             return (
