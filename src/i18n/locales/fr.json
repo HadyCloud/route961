@@ -232,11 +232,6 @@
     }
   },
   "infos": {
-    "find": {
-      "eyebrow": "Infos pratiques",
-      "titlePre": "Bienvenue ",
-      "titleEm": "à bord."
-    },
     "about": {
       "eyebrow": "À propos",
       "titlePre": "Le Liban, ",
@@ -252,41 +247,6 @@
       "subtitle": "Nouveautés, soirées Open Wings et coulisses : tout passe d'abord par Instagram.",
       "postAlt": "Publication Instagram de Route 961, n°{{n}}",
       "follow": "Suivre @route961.fr"
-    },
-    "faq": {
-      "eyebrow": "Questions fréquentes",
-      "titlePre": "Avant de ",
-      "titleEm": "prendre la route.",
-      "items": [
-        {
-          "q": "Quels sont vos horaires ?",
-          "a": "Le lundi de 19h à 22h30. Du mardi au samedi de 12h à 15h et de 19h à 23h. Le dimanche de 12h à 15h et de 19h à 22h30."
-        },
-        {
-          "q": "Comment venir ?",
-          "a": "Nous sommes au 40 place de la Nouvelle Aventure, à Lille, à deux pas du métro Gambetta (ligne 1)."
-        },
-        {
-          "q": "Faut-il réserver ?",
-          "a": "Non, passez quand vous voulez, sur place ou à emporter. Seules les soirées Open Wings se font sur réservation, par téléphone au 03 63 66 23 22."
-        },
-        {
-          "q": "Vous livrez ?",
-          "a": "Oui, sur Deliveroo et Uber Eats."
-        },
-        {
-          "q": "Y a-t-il des plats végétariens ?",
-          "a": "Oui : le Veggy wrap aux falafels, la portion de falafels, le hommos et les frites."
-        },
-        {
-          "q": "Qu'y a-t-il dans un menu ?",
-          "a": "Votre sandwich ou votre burger, avec des frites, une sauce et une boisson."
-        },
-        {
-          "q": "C'est quoi, les soirées Open Wings ?",
-          "a": "Des soirées wings à volonté à 18 € par personne, en deux services (19h–20h30 et 21h–22h30), uniquement sur réservation. Les dates sont annoncées sur Instagram."
-        }
-      ]
     }
   },
   "daysShort": {

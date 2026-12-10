@@ -186,7 +186,7 @@ function ScooterIcon() {
 }
 
 /* ---------- Find us: map + a clean info card ---------- */
-export function FindUs({ eyebrow, titlePre, titleEm, tone = "deep", className = "" }: { eyebrow: string; titlePre: string; titleEm: string; tone?: "deep" | "wine"; className?: string }) {
+export function FindUs({ eyebrow, titlePre, titleEm, tone = "deep", className = "" }: { eyebrow?: string; titlePre?: string; titleEm?: string; tone?: "deep" | "wine"; className?: string }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const [today, setToday] = useState<number | null>(null);
@@ -197,10 +197,12 @@ export function FindUs({ eyebrow, titlePre, titleEm, tone = "deep", className = 
   return (
     <section className={`find has-wm ${tone === "deep" ? "bg-check-deep" : "bg-check"} ${className}`}>
       <Watermark />
-      <div className="shead">
-        <span className="eyebrow">{eyebrow}</span>
-        <h2>{titlePre}<em>{titleEm}</em></h2>
-      </div>
+      {titlePre ? (
+        <div className="shead">
+          <span className="eyebrow">{eyebrow}</span>
+          <h2>{titlePre}<em>{titleEm}</em></h2>
+        </div>
+      ) : null}
       <div className="find-in">
         <div className="find-map">
           <span className="pin"><i />Route 961 · Gambetta</span>

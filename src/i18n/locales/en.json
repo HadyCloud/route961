@@ -232,11 +232,6 @@
     }
   },
   "infos": {
-    "find": {
-      "eyebrow": "Practical info",
-      "titlePre": "Welcome ",
-      "titleEm": "aboard."
-    },
     "about": {
       "eyebrow": "About",
       "titlePre": "Lebanon, ",
@@ -252,41 +247,6 @@
       "subtitle": "New dishes, Open Wings nights and behind the scenes: it all lands on Instagram first.",
       "postAlt": "Route 961 Instagram post no. {{n}}",
       "follow": "Follow @route961.fr"
-    },
-    "faq": {
-      "eyebrow": "FAQ",
-      "titlePre": "Before you ",
-      "titleEm": "hit the road.",
-      "items": [
-        {
-          "q": "What are your opening hours?",
-          "a": "Monday 7pm to 10:30pm. Tuesday to Saturday 12pm to 3pm and 7pm to 11pm. Sunday 12pm to 3pm and 7pm to 10:30pm."
-        },
-        {
-          "q": "How do I get there?",
-          "a": "We're at 40 Place de la Nouvelle Aventure, Lille, a short walk from Gambetta metro (line 1)."
-        },
-        {
-          "q": "Do I need to book?",
-          "a": "No, just drop by to eat in or take away. Only the Open Wings nights are by booking, on 03 63 66 23 22."
-        },
-        {
-          "q": "Do you deliver?",
-          "a": "Yes, on Deliveroo and Uber Eats."
-        },
-        {
-          "q": "Are there vegetarian dishes?",
-          "a": "Yes: the falafel Veggy wrap, the falafel portion, hummus and fries."
-        },
-        {
-          "q": "What's in a meal deal?",
-          "a": "Your sandwich or burger, with fries, a sauce and a drink."
-        },
-        {
-          "q": "What are the Open Wings nights?",
-          "a": "All-you-can-eat wing nights at €18 per person, in two sittings (7–8:30pm and 9–10:30pm), by booking only. Dates are announced on Instagram."
-        }
-      ]
     }
   },
   "daysShort": {

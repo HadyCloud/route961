@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Arch, SectionHead, Watermark, BUSINESS, FindUs, useReveal } from "@/components/brand";
 import { SITE_URL } from "@/lib/site";
@@ -36,13 +35,12 @@ function InfosPage() {
   useDetectedLanguage();
   const { t } = useTranslation();
   const ref = useReveal();
-  const [openIdx, setOpenIdx] = useState<number | null>(0);
-  const faq = t("infos.faq.items", { returnObjects: true }) as { q: string; a: string }[];
 
   return (
     <div ref={ref} className="bg-check">
       {/* Nous trouver */}
-      <FindUs eyebrow={t("infos.find.eyebrow")} titlePre={t("infos.find.titlePre")} titleEm={t("infos.find.titleEm")} className="!border-t-0" />
+      <h1 className="sr-only">Route 961, {t("nav.infos")}</h1>
+      <FindUs className="!border-t-0 find-nohead" />
 
       {/* À propos */}
       <section className="py-14 sm:py-20 px-5 sm:px-8">
@@ -97,38 +95,6 @@ function InfosPage() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="py-14 sm:py-20 px-5 sm:px-8">
-        <SectionHead eyebrow={t("infos.faq.eyebrow")} title={<>{t("infos.faq.titlePre")}<em>{t("infos.faq.titleEm")}</em></>} />
-        <div className="mx-auto max-w-3xl mt-10">
-          {faq.map((f, i) => {
-            const open = openIdx === i;
-            return (
-              <div key={i} className="border-t border-[color:var(--line)] last:border-b">
-                <button
-                  type="button"
-                  aria-expanded={open}
-                  aria-controls={`faq-${i}`}
-                  onClick={() => setOpenIdx(open ? null : i)}
-                  className="w-full flex items-center justify-between gap-6 py-6 text-start group"
-                >
-                  <span className="display text-xl sm:text-2xl text-[color:var(--cream)] group-hover:text-white transition-colors">
-                    {f.q}
-                  </span>
-                  <span aria-hidden className={`text-[color:var(--sand)] text-3xl leading-none transition-transform ${open ? "rotate-45" : ""}`}>
-                    +
-                  </span>
-                </button>
-                <div id={`faq-${i}`} className={`grid transition-[grid-template-rows] duration-300 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-                  <div className="overflow-hidden">
-                    <p className="pb-6 text-[color:var(--cream)]/80 max-w-2xl">{f.a}</p>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
     </div>
   );
 }
