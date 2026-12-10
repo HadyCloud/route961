@@ -9,10 +9,9 @@ Toutes les photos sont celles du restaurant lui-même. Aucune photo client, aucu
 | hero-wrap, cat-sandwichs | Google, photo publiée par « Route 961 » (wrap + frites) | 16:9 / 1:1 |
 | hero-wings, cat-wings | Google, photo publiée par « Route 961 » (wings parmesan) | 16:9 / 1:1 |
 | open-wings | Google, photo publiée par « Route 961 » (wing trempée) | 4:5 |
-| sig-wings, dish-wings | Google, photo publiée par « Route 961 » (boîte vichy) | 3:4 |
+| dish-wings | Google, photo publiée par « Route 961 » (boîte vichy) | 3:4 |
 | story-wraps | Google, photo publiée par « Route 961 » (wraps devant les affiches) | 4:5 |
-| sig-shawarma, dish-shawarma | Instagram @route961.fr « De la broche au pain libanais » (miniature vidéo) | 3:4 |
-| sig-burger | Instagram « Un bon burger, ça se construit étape par étape » (miniature vidéo) | 3:4 |
+| dish-shawarma | Instagram @route961.fr « De la broche au pain libanais » (miniature vidéo) | 3:4 |
 | crav-sandwichs, ig-4 | Instagram « Un peu de soleil, beaucoup de gourmandise » | 3:4 / 1:1 |
 | crav-burgers | Instagram « Le genre de pause qui met tout le monde d'accord » | 3:4 |
 | crav-wings, ig-5 | Instagram « Get your hands dirty » (haut de l'image, sans le texte) | 3:4 / 1:1 |

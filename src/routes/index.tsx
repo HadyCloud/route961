@@ -1,8 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Arch, Ornament, SectionHead, Stars, BUSINESS, OpenStatus, HoursTable, Wordmark, useReveal } from "@/components/brand";
 import { REVIEWS } from "@/data/reviews";
 import { SITE_URL } from "@/lib/site";
@@ -10,9 +8,6 @@ import { useDetectedLanguage } from "@/i18n";
 import heroBurger from "@/assets/img/hero-burger.webp";
 import heroWrap from "@/assets/img/hero-wrap.webp";
 import heroWings from "@/assets/img/hero-wings.webp";
-import sigShawarma from "@/assets/img/sig-shawarma.webp";
-import sigBurger from "@/assets/img/sig-burger.webp";
-import sigWings from "@/assets/img/sig-wings.webp";
 import storyWraps from "@/assets/img/story-wraps.webp";
 import cravSandwichs from "@/assets/img/crav-sandwichs.webp";
 import cravBurgers from "@/assets/img/crav-burgers.webp";
@@ -46,12 +41,6 @@ const CRAVINGS = [
   { n: "II", img: cravBurgers, key: "burgers" },
   { n: "III", img: cravWings, key: "wings" },
   { n: "IV", img: cravFalafel, key: "falafel" },
-];
-
-const SIGNATURE_DISHES = [
-  { img: sigShawarma, categoryId: "sandwichs", dishKey: "shawarma", price: "10,50 €", startRotate: -6 },
-  { img: sigBurger, categoryId: "burgers", dishKey: "burger961", price: "11,50 €", startRotate: 0 },
-  { img: sigWings, categoryId: "wings", dishKey: "wings961", price: "8 pcs · 10,90 €", startRotate: 6 },
 ];
 
 function HeroSlides() {
@@ -96,32 +85,9 @@ function Index() {
   useDetectedLanguage();
   const { t } = useTranslation();
   const ref = useReveal();
-  const sigRef = useRef<HTMLElement | null>(null);
   const half = Math.ceil(REVIEWS.length / 2);
   const rowA = REVIEWS.slice(0, half);
   const rowB = REVIEWS.slice(half);
-
-  useEffect(() => {
-    if (!sigRef.current) return;
-    gsap.registerPlugin(ScrollTrigger);
-    // Below `sm` the section is not pinned, so only scrub the reveal where the pin applies.
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 640px) and (prefers-reduced-motion: no-preference)", () => {
-      const ctx = gsap.context(() => {
-        const dishes = gsap.utils.toArray<HTMLElement>(".sig-dish-arch");
-        dishes.forEach((el, i) => {
-          gsap.set(el, { opacity: 0, scale: 0.72, rotate: SIGNATURE_DISHES[i]?.startRotate ?? 0, transformOrigin: "50% 60%" });
-        });
-        gsap.set(".sig-glow", { opacity: 0 });
-        gsap
-          .timeline({ scrollTrigger: { trigger: sigRef.current, start: "top top", end: "bottom bottom", scrub: 0.35 } })
-          .to(".sig-glow", { opacity: 1, duration: 0.3 })
-          .to(dishes, { opacity: 1, scale: 1, rotate: 0, duration: 0.8, stagger: 0.2, ease: "power2.out" }, "<");
-      }, sigRef);
-      return () => ctx.revert();
-    });
-    return () => mm.revert();
-  }, []);
 
   return (
     <div ref={ref} className="bg-check">
@@ -189,37 +155,6 @@ function Index() {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------- LES INCONTOURNABLES, 3 plats, pin + reveal au scroll ---------- */}
-      <section ref={sigRef} className="relative bg-check-deep hairline hairline-b h-auto sm:h-[165vh]">
-        <div className="static sm:sticky sm:top-0 h-auto sm:h-screen flex flex-col items-center justify-center overflow-hidden px-5 sm:px-8 py-16 sm:py-0">
-          <div
-            className="sig-glow pointer-events-none absolute inset-0"
-            style={{ background: "radial-gradient(circle at 50% 45%, rgba(224,32,47,0.28), transparent 58%)" }}
-            aria-hidden
-          />
-          <SectionHead
-            eyebrow={t("home.signature.eyebrow")}
-            title={<>{t("home.signature.titlePre")}<em>{t("home.signature.titleEm")}</em></>}
-          />
-          <div className="relative mt-10 sm:mt-14 grid grid-cols-3 gap-3 sm:gap-8 md:gap-12 max-w-5xl w-full">
-            {SIGNATURE_DISHES.map((d) => {
-              const name = t(`carte.dishes.${d.categoryId}.${d.dishKey}.name`);
-              return (
-                <Link key={d.dishKey} to="/carte" search={{ cat: d.categoryId }} className="text-center group">
-                  <Arch src={d.img} alt={name} className="sig-dish-arch aspect-[3/4]" />
-                  <h3 className="display mt-3 sm:mt-5 text-sm sm:text-2xl md:text-3xl text-[color:var(--cream)] group-hover:text-white leading-tight">
-                    {name}
-                  </h3>
-                  <div className="mt-1 font-[family-name:var(--font-display)] font-medium text-[color:var(--sand)] tracking-[0.06em] text-[0.7rem] sm:text-base" dir="ltr">
-                    {d.price}
-                  </div>
-                </Link>
-              );
-            })}
           </div>
         </div>
       </section>

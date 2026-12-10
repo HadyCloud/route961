@@ -105,27 +105,18 @@ html[lang="ar"] .ticker-track,
 html[lang="ar"] [class*="tracking-"] { letter-spacing: 0 !important; }
 html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-family: "Cairo", sans-serif; font-weight: 700; }
 
-/* ---------- Gingham texture (the red/white checked paper), barely there ---------- */
+/* ---------- Grounds: flat colour with a soft warm light, no pattern ---------- */
 .bg-check {
   background-color: var(--wine);
-  background-image:
-    linear-gradient(90deg, rgba(247,235,221,0.018) 50%, transparent 50%),
-    linear-gradient(rgba(247,235,221,0.018) 50%, transparent 50%);
-  background-size: 34px 34px;
+  background-image: radial-gradient(ellipse 120% 70% at 50% 0%, rgba(124,28,34,0.55), transparent 70%);
 }
 .bg-check-deep {
   background-color: var(--wine-deep);
-  background-image:
-    linear-gradient(90deg, rgba(247,235,221,0.02) 50%, transparent 50%),
-    linear-gradient(rgba(247,235,221,0.02) 50%, transparent 50%);
-  background-size: 34px 34px;
+  background-image: radial-gradient(ellipse 110% 70% at 50% 0%, rgba(90,20,24,0.6), transparent 72%);
 }
 .bg-red {
   background-color: var(--red);
-  background-image:
-    linear-gradient(90deg, rgba(255,255,255,0.035) 50%, transparent 50%),
-    linear-gradient(rgba(255,255,255,0.035) 50%, transparent 50%);
-  background-size: 34px 34px;
+  background-image: radial-gradient(ellipse 110% 80% at 30% 20%, rgba(224,32,47,0.6), transparent 70%);
 }
 
 /* ---------- Typography helpers ---------- */

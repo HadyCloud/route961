@@ -26,7 +26,7 @@ Prix **inconnus**, affichés « Prix en boutique » : King 961, Sandwich XL, Dou
 ## Photos attribuées à un plat
 Les photos Google publiées par Route 961 n'ont pas de légende. Sur le site :
 - la photo du burger (`hero-burger`, `dish-burger-961`) est présentée comme le **961 Burger** ;
-- la photo des wings en boîte vichy (`sig-wings`, `dish-wings`) comme les **961 Wings**.
+- la photo des wings en boîte vichy (`dish-wings`) comme les **961 Wings**.
 Si ce sont d'autres plats, on échange les légendes.
 
 ## Infos pratiques

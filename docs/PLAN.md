@@ -27,7 +27,7 @@
 - Red band sections (ticker, Open Wings) = their posters.
 
 ## Pages and sections
-- **Accueil:** ticker (red) · hero crossfade 3 photos + Ken Burns, double frame, wordmark, live open/closed pill · La Maison "Prochaine sortie, *le Liban.*" + 4,9/5 badge · Les incontournables (pinned trio, GSAP) · Votre envie I–IV · Open Wings (red poster band) · reviews 4,9/5 on paper, two-row marquee · find: arch map + hours table.
+- **Accueil:** ticker (red) · hero crossfade 3 photos + Ken Burns, double frame, wordmark, live open/closed pill · La Maison "Prochaine sortie, *le Liban.*" + 4,9/5 badge · Votre envie I–IV · Open Wings (red poster band) · reviews 4,9/5 on paper, two-row marquee · find: arch map + hours table.
 - **La Carte:** "Faites le plein, *de saveurs.*" · rail with photo circles (I–V) · Végétarien filter · menu price chip, wing size chips, "Nouveau" and "Prix en boutique" where no price is published.
 - **Infos:** find + hours + links · À propos "Le Liban, *à Lille.*" · Instagram grid (8 own posts) · FAQ (7).
 - **Languages:** FR · EN · AR (RTL, Cairo, tracking removed for Arabic).
