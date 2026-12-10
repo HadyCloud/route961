@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation } from "react-i18next";
-import { Arch, SectionHead, Stars, BUSINESS, OpenStatus, FindUs, Wordmark, useReveal } from "@/components/brand";
+import { Arch, SectionHead, Watermark, Stars, BUSINESS, OpenStatus, FindUs, Wordmark, useReveal } from "@/components/brand";
 import { REVIEWS } from "@/data/reviews";
 import { SITE_URL } from "@/lib/site";
 import { useDetectedLanguage } from "@/i18n";
@@ -159,7 +159,8 @@ function Index() {
       </section>
 
       {/* ---------- LA MAISON ---------- */}
-      <section className="py-14 sm:py-20 px-5 sm:px-8">
+      <section className="has-wm py-14 sm:py-20 px-5 sm:px-8">
+        <Watermark />
         <div className="mx-auto max-w-7xl grid md:grid-cols-2 gap-14 md:gap-24 items-center">
           <div className="rise order-2 md:order-1">
             <div className="eyebrow">{t("home.maison.eyebrow")}</div>
@@ -238,7 +239,8 @@ function Index() {
       </section>
 
       {/* ---------- OPEN WINGS (the red poster) ---------- */}
-      <section className="bg-red py-14 sm:py-20 px-5 sm:px-8 text-white">
+      <section className="has-wm bg-red py-14 sm:py-20 px-5 sm:px-8 text-white">
+        <Watermark pos="start" />
         <div className="mx-auto max-w-6xl grid md:grid-cols-[1fr_1.1fr] gap-14 md:gap-20 items-center">
           <div className="rise">
             <Arch src={openWings} alt={t("home.openWings.imageAlt")} className="aspect-[4/5] max-w-sm mx-auto !border-white" />
@@ -271,7 +273,8 @@ function Index() {
       </section>
 
       {/* ---------- REVIEWS ---------- */}
-      <section className="py-14 sm:py-20 bg-check-deep">
+      <section className="has-wm py-14 sm:py-20 bg-check-deep">
+        <Watermark />
         <div className="mx-auto max-w-7xl px-5 sm:px-8 grid md:grid-cols-[1fr_auto] gap-8 md:gap-14 items-end">
           <div className="rise">
             <h2 className="display text-5xl sm:text-7xl text-[color:var(--cream)]">

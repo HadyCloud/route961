@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { SectionHead, useReveal, Arch, BUSINESS } from "@/components/brand";
+import { SectionHead, Watermark, useReveal, Arch, BUSINESS } from "@/components/brand";
 import { SITE_URL } from "@/lib/site";
 import { useDetectedLanguage } from "@/i18n";
 import catSandwichs from "@/assets/img/cat-sandwichs.webp";
@@ -155,7 +155,8 @@ function CartePage() {
   return (
     <div ref={ref} className="bg-check">
       {/* Header */}
-      <section className="pt-14 pb-10 px-5 sm:px-8 text-center hairline-b">
+      <section className="has-wm pt-14 pb-10 px-5 sm:px-8 text-center hairline-b">
+        <Watermark pos="start" />
         <SectionHead
           eyebrow={t("carte.header.eyebrow")}
           title={<>{t("carte.header.titlePre")}<em>{t("carte.header.titleEm")}</em></>}

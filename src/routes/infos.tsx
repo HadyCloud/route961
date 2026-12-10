@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Arch, SectionHead, BUSINESS, FindUs, useReveal } from "@/components/brand";
+import { Arch, SectionHead, Watermark, BUSINESS, FindUs, useReveal } from "@/components/brand";
 import { SITE_URL } from "@/lib/site";
 import { useDetectedLanguage } from "@/i18n";
 import storyPartage from "@/assets/img/story-partage.webp";
@@ -65,7 +65,8 @@ function InfosPage() {
       </section>
 
       {/* Instagram */}
-      <section className="py-14 sm:py-20 px-5 sm:px-8 bg-check-deep hairline hairline-b">
+      <section className="has-wm py-14 sm:py-20 px-5 sm:px-8 bg-check-deep hairline hairline-b">
+        <Watermark pos="start" />
         <SectionHead
           eyebrow={`Instagram · ${BUSINESS.instagram}`}
           title={<>{t("infos.instagram.titlePre")}<em>{t("infos.instagram.titleEm")}</em></>}

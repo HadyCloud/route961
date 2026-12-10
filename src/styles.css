@@ -330,6 +330,30 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
 }
 .btn-outline-red:hover { background: rgba(193,18,31,0.07); }
 
+/* ---------- ’961 watermark: giant letters, one tone off the ground, tilted ---------- */
+.has-wm { position: relative; overflow: hidden; isolation: isolate; --wm: rgba(20,4,6,0.22); }
+.has-wm > :not(.wm961) { position: relative; z-index: 1; }
+.bg-check-deep.has-wm { --wm: rgba(247,235,221,0.05); }
+.bg-red.has-wm { --wm: rgba(90,20,24,0.22); }
+.wm961 {
+  position: absolute;
+  z-index: 0;
+  inset-inline-end: -6vw;
+  top: 4%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(14rem, 42vw, 46rem);
+  line-height: 0.78;
+  letter-spacing: -0.02em;
+  color: var(--wm);
+  white-space: nowrap;
+  rotate: -7deg;
+  pointer-events: none;
+  user-select: none;
+  direction: ltr;
+}
+.wm961.wm-start { inset-inline-end: auto; inset-inline-start: -7vw; top: 10%; }
+
 /* ---------- Hairline dividers ---------- */
 .hairline { border-top: 1px solid var(--line); }
 .hairline-b { border-bottom: 1px solid var(--line); }

@@ -41,6 +41,13 @@ export function Wordmark({ className = "", tag = true }: { className?: string; t
   );
 }
 
+/* ---------- Giant tilted ’961 behind a section (the Za'atar "ZA'" idea) ---------- */
+export function Watermark({ pos = "end" }: { pos?: "start" | "end" }) {
+  return (
+    <span className={`wm961 ${pos === "start" ? "wm-start" : ""}`} aria-hidden translate="no">’961</span>
+  );
+}
+
 /* ---------- Eyebrow + title block ---------- */
 export function SectionHead({
   eyebrow,
@@ -188,7 +195,8 @@ export function FindUs({ eyebrow, titlePre, titleEm, tone = "deep", className = 
     days.length > 1 ? `${t(`daysShort.${days[0]}`)}–${t(`daysShort.${days[days.length - 1]}`)}` : t(`daysShort.${days[0]}`);
 
   return (
-    <section className={`find ${tone === "deep" ? "bg-check-deep" : "bg-check"} ${className}`}>
+    <section className={`find has-wm ${tone === "deep" ? "bg-check-deep" : "bg-check"} ${className}`}>
+      <Watermark />
       <div className="shead">
         <span className="eyebrow">{eyebrow}</span>
         <h2>{titlePre}<em>{titleEm}</em></h2>
