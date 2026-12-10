@@ -247,11 +247,15 @@ function CartePage() {
                   const desc = dishDesc(current.id, d.key);
                   return (
                     <article key={d.key} className="rise flex gap-5 items-start">
-                      {d.img ? (
-                        <div className="w-24 sm:w-28 shrink-0">
+                      <div className="w-24 sm:w-28 shrink-0">
+                        {d.img ? (
                           <Arch src={d.img} alt={name} className="aspect-[3/4]" thin />
-                        </div>
-                      ) : null}
+                        ) : (
+                          <div className="arch-thin photo-ph aspect-[3/4]" aria-hidden>
+                            <span>’961</span>
+                          </div>
+                        )}
+                      </div>
                       <div className="flex-1 min-w-0 pt-1">
                         <Badges d={d} />
                         <div className="leader">
