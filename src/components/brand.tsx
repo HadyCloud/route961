@@ -78,13 +78,13 @@ export function SectionHead({
 
 export function Ornament({ className = "", light = false }: { className?: string; light?: boolean }) {
   return (
-    <div className={`ornament ${light ? "on-light" : ""} ${className}`}>
-      <Cedar />
+    <div className={`ornament ${light ? "on-light" : ""} ${className}`} aria-hidden>
+      <i />
     </div>
   );
 }
 
-/* ---------- Arch frame ---------- */
+/* ---------- Frame (rounded card; the name Arch is kept for the call sites) ---------- */
 export function Arch({
   src,
   alt,

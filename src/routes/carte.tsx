@@ -50,12 +50,12 @@ type Dish = {
   isNew?: boolean;
   vegetarian?: boolean;
 };
-type Category = { id: string; roman: string; kind: "food" | "list"; img: string; dishes: Dish[]; noteKey?: string };
+type Category = { id: string; num: string; kind: "food" | "list"; img: string; dishes: Dish[]; noteKey?: string };
 
 const CATEGORIES: Category[] = [
   {
     id: "sandwichs",
-    roman: "I.",
+    num: "01",
     kind: "food",
     img: catSandwichs,
     dishes: [
@@ -70,7 +70,7 @@ const CATEGORIES: Category[] = [
   },
   {
     id: "burgers",
-    roman: "II.",
+    num: "02",
     kind: "food",
     img: catBurgers,
     dishes: [
@@ -82,7 +82,7 @@ const CATEGORIES: Category[] = [
   },
   {
     id: "wings",
-    roman: "III.",
+    num: "03",
     kind: "food",
     img: catWings,
     dishes: [
@@ -99,7 +99,7 @@ const CATEGORIES: Category[] = [
   },
   {
     id: "falafel",
-    roman: "IV.",
+    num: "04",
     kind: "food",
     img: catFalafel,
     dishes: [
@@ -110,7 +110,7 @@ const CATEGORIES: Category[] = [
   },
   {
     id: "cotes",
-    roman: "V.",
+    num: "05",
     kind: "list",
     img: catCotes,
     dishes: [
@@ -223,7 +223,7 @@ function CartePage() {
                         <img src={c.img} alt="" loading="lazy" />
                       </div>
                       <div>
-                        <div className="font-[family-name:var(--font-display)] text-[color:var(--sand)] text-sm tracking-[0.15em]">{c.roman}</div>
+                        <div className="font-[family-name:var(--font-display)] font-semibold text-[color:var(--sand)] text-sm tracking-[0.12em]" dir="ltr">{c.num}<span className="opacity-50"> / 0{CATEGORIES.length}</span></div>
                         <div className="cat-label display text-2xl text-[color:var(--cream)] group-hover:text-white transition-colors">
                           {t(`carte.categoryLabels.${c.id}`)}
                         </div>
@@ -238,8 +238,8 @@ function CartePage() {
           {/* Content */}
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <div className="flex items-baseline gap-4">
-                <span className="font-[family-name:var(--font-display)] text-[color:var(--sand)] text-lg tracking-[0.15em]">{current.roman}</span>
+              <div className="flex items-center gap-4">
+                <span className="num-chip text-base self-center">{current.num}</span>
                 <h2 className="display text-5xl sm:text-6xl text-[color:var(--cream)]">{t(`carte.categoryLabels.${current.id}`)}</h2>
               </div>
               <button

@@ -193,31 +193,97 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
   opacity: 0.85;
 }
 
-/* ---------- Arch frame (cream line on burgundy) ---------- */
+/* ---------- Frame: rounded card with a hard offset "sticker" shadow ---------- */
 .arch {
-  border-radius: 999px 999px 10px 10px;
+  border-radius: 28px;
   border: 2px solid var(--cream);
   overflow: hidden;
   position: relative;
-  box-shadow:
-    0 30px 60px -30px rgba(0,0,0,0.7),
-    inset 0 0 0 6px rgba(55,11,14,0.45),
-    inset 0 0 0 7px var(--line);
   background: var(--wine-deep);
+  box-shadow: 10px 10px 0 0 var(--red);
+  transition: transform 400ms cubic-bezier(.2,.7,.2,1), box-shadow 400ms cubic-bezier(.2,.7,.2,1);
 }
+[dir="rtl"] .arch { box-shadow: -10px 10px 0 0 var(--red); }
+.bg-red .arch { box-shadow: 10px 10px 0 0 var(--wine-deep); }
+[dir="rtl"] .bg-red .arch { box-shadow: -10px 10px 0 0 var(--wine-deep); }
 .arch img, .arch video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 900ms cubic-bezier(.2,.7,.2,1);
 }
+.group:hover .arch { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 0 var(--red); }
+[dir="rtl"] .group:hover .arch { transform: translate(4px, -4px); box-shadow: -14px 14px 0 0 var(--red); }
+.group:hover .arch img { transform: scale(1.06); }
 .arch-thin {
-  border-radius: 999px 999px 8px 8px;
+  border-radius: 16px;
   border: 1.5px solid var(--line);
   overflow: hidden;
   background: var(--wine-deep);
 }
 .arch-thin img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* tilted cards that straighten on hover */
+.tilt-l { transform: rotate(-1.6deg); transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
+.tilt-r { transform: rotate(1.6deg); transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
+.group:hover .tilt-l, .group:hover .tilt-r { transform: rotate(0deg); }
+
+/* number tag: 01/04 */
+.num-tag {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  padding: 7px 13px 6px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--red);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  direction: ltr;
+}
+.num-tag small { font-size: 0.62em; font-weight: 600; color: rgba(26,16,18,0.45); }
+.num-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.1em;
+  padding: 0.45em 0.8em 0.38em;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  direction: ltr;
+}
+
+/* spinning stamp */
+.stamp {
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 18px 36px -16px rgba(0,0,0,0.75);
+  overflow: hidden;
+  z-index: 3;
+}
+.stamp svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 22s linear infinite; }
+.stamp b { font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; letter-spacing: 0.02em; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .stamp svg { animation: none; } }
 
 /* ---------- Buttons ---------- */
 .btn {
@@ -232,7 +298,7 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
   font-size: 0.74rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  border-radius: 2px;
+  border-radius: 999px;
   transition: transform 250ms ease, box-shadow 250ms ease, background 250ms ease, color 250ms ease, border-color 250ms ease;
   cursor: pointer;
   border: 1px solid transparent;
@@ -264,22 +330,34 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
 }
 .btn-outline-red:hover { background: rgba(193,18,31,0.07); }
 
-/* ---------- Ornament divider: rule · cedar · rule ---------- */
+/* ---------- Ornament: a road line, dashes · dot · dashes ---------- */
 .ornament {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
-  color: var(--sand);
+  gap: 12px;
+  --dash: var(--sand);
 }
 .ornament::before, .ornament::after {
   content: "";
-  width: 4rem;
-  height: 1px;
-  background: var(--line);
+  width: 3.6rem;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--dash) 0 10px, transparent 10px 18px);
+  background-size: 18px 2px;
+  animation: road 1.6s linear infinite;
 }
-.ornament.on-light { color: var(--red); }
-.ornament.on-light::before, .ornament.on-light::after { background: rgba(26,16,18,0.25); }
+.ornament::after { animation-direction: reverse; }
+.ornament i {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--red-bright);
+  box-shadow: 0 0 0 4px rgba(224,32,47,0.25);
+}
+.ornament.on-light { --dash: rgba(26,16,18,0.35); }
+.ornament.justify-start::before { display: none; }
+@keyframes road { to { background-position: 18px 0; } }
+@media (prefers-reduced-motion: reduce) { .ornament::before, .ornament::after { animation: none; } }
 
 /* ---------- Hairline dividers ---------- */
 .hairline { border-top: 1px solid var(--line); }
@@ -359,6 +437,25 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
 }
 
 /* ---------- Hero crossfade + Ken Burns ---------- */
+.hero-media { position: absolute; inset: 0; will-change: clip-path; }
+.hero-watermark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 46vw;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(247,235,221,0.13);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-in { opacity: 0; transform: translateY(28px); animation: heroIn 1s cubic-bezier(.2,.7,.2,1) forwards; }
+@keyframes heroIn { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-in { opacity: 1; transform: none; animation: none; } }
 .hero-slide {
   position: absolute;
   inset: 0;
@@ -460,10 +557,10 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
 .find-map {
   position: relative;
   overflow: hidden;
-  border: 5px solid var(--cream);
-  border-radius: 999px 999px 12px 12px;
+  border: 3px solid var(--cream);
+  border-radius: 28px;
   min-height: 400px;
-  box-shadow: 0 30px 60px -30px rgba(0,0,0,0.7);
+  box-shadow: 12px 12px 0 0 var(--red);
 }
 .find-map iframe {
   position: absolute;

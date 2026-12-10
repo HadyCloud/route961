@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation } from "react-i18next";
 import { Arch, Ornament, SectionHead, Stars, BUSINESS, OpenStatus, HoursTable, Wordmark, useReveal } from "@/components/brand";
 import { REVIEWS } from "@/data/reviews";
@@ -37,10 +39,10 @@ const HERO_SLIDES = [
 ];
 
 const CRAVINGS = [
-  { n: "I", img: cravSandwichs, key: "sandwichs" },
-  { n: "II", img: cravBurgers, key: "burgers" },
-  { n: "III", img: cravWings, key: "wings" },
-  { n: "IV", img: cravFalafel, key: "falafel" },
+  { n: "01", img: cravSandwichs, key: "sandwichs" },
+  { n: "02", img: cravBurgers, key: "burgers" },
+  { n: "03", img: cravWings, key: "wings" },
+  { n: "04", img: cravFalafel, key: "falafel" },
 ];
 
 function HeroSlides() {
@@ -69,9 +71,39 @@ function HeroSlides() {
   );
 }
 
+/* Hero on scroll: the photo shrinks into a rounded card and drifts down,
+   the wordmark splits apart and the content lifts away. */
+function useHeroScroll() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 0.6 },
+      });
+      const rtl = document.documentElement.dir === "rtl";
+      tl.fromTo(el.querySelector(".hero-media"),
+        { clipPath: "inset(0% 0% 0% 0% round 0px)" },
+        { clipPath: "inset(6% 4% 10% 4% round 36px)" }, 0)
+        .to(el.querySelector("[data-hero-img]"), { yPercent: 16, scale: 1.12 }, 0)
+        .to(el.querySelector("[data-hero-wm]"), { xPercent: rtl ? 22 : -22 }, 0)
+        .to(el.querySelector(".wm-route"), { xPercent: -18 }, 0)
+        .to(el.querySelector(".wm-961"), { xPercent: 18 }, 0)
+        .to(el.querySelector("[data-hero-content]"), { yPercent: -18, opacity: 0, scale: 0.94 }, 0)
+        .to(el.querySelector("[data-hero-status]"), { opacity: 0, y: 30, duration: 0.3 }, 0);
+    });
+    return () => mm.revert();
+  }, []);
+  return ref;
+}
+
 function ReviewCard({ name, body, lang }: { name: string; body: string; lang: string }) {
   return (
-    <figure className="w-[250px] sm:w-[380px] shrink-0 border-t border-b border-[color:var(--ink)]/15 py-7 px-2" dir="auto">
+    <figure className="w-[260px] sm:w-[380px] shrink-0 rounded-[24px] bg-white border border-[color:var(--ink)]/10 p-6 sm:p-7 shadow-[0_14px_30px_-22px_rgba(26,16,18,0.45)]" dir="auto">
       <Stars className="text-[color:var(--red)]" />
       <blockquote lang={lang} className="mt-3 text-[1.05rem] sm:text-lg text-[color:var(--ink)] leading-snug line-clamp-4 font-normal">
         « {body} »
@@ -85,6 +117,7 @@ function Index() {
   useDetectedLanguage();
   const { t } = useTranslation();
   const ref = useReveal();
+  const heroRef = useHeroScroll();
   const half = Math.ceil(REVIEWS.length / 2);
   const rowA = REVIEWS.slice(0, half);
   const rowB = REVIEWS.slice(half);
@@ -92,27 +125,32 @@ function Index() {
   return (
     <div ref={ref} className="bg-check">
       {/* ---------- HERO ---------- */}
-      <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
-        <HeroSlides />
-        <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--wine-deep)]/85 via-[color:var(--wine-deep)]/55 to-[color:var(--wine-deep)]/92" />
+      <section ref={heroRef} className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
+        <div className="hero-media">
+          <div data-hero-img className="absolute inset-0">
+            <HeroSlides />
+          </div>
+          <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--wine-deep)]/85 via-[color:var(--wine-deep)]/55 to-[color:var(--wine-deep)]/92" />
+          <div className="hero-watermark" aria-hidden translate="no"><span data-hero-wm className="inline-block">961</span></div>
+        </div>
 
-        <div className="relative z-10 text-center px-6 max-w-4xl py-16">
-          <div className="eyebrow eyebrow-ruled">{t("home.hero.eyebrow")}</div>
-          <h1 className="mt-7 flex justify-center">
+        <div data-hero-content className="relative z-10 text-center px-6 max-w-4xl py-16">
+          <div className="hero-in eyebrow eyebrow-ruled" style={{ animationDelay: "80ms" }}>{t("home.hero.eyebrow")}</div>
+          <h1 className="hero-in mt-7 flex justify-center" style={{ animationDelay: "200ms" }}>
             <span className="sr-only">Route 961, </span>
             <Wordmark className="text-[5.2rem] sm:text-[8rem] md:text-[9.5rem] !items-center" tag={false} />
           </h1>
-          <div className="mt-4 font-[family-name:var(--font-script)] text-[2.1rem] sm:text-[2.8rem] text-[color:var(--sand)] leading-none">
+          <div className="hero-in mt-4 font-[family-name:var(--font-script)] text-[2.1rem] sm:text-[2.8rem] text-[color:var(--sand)] leading-none" style={{ animationDelay: "340ms" }}>
             {t("home.hero.script")}
           </div>
-          <Ornament className="mt-7" />
-          <div className="mt-10 flex flex-wrap gap-4 justify-center">
+          <div className="hero-in" style={{ animationDelay: "440ms" }}><Ornament className="mt-7" /></div>
+          <div className="hero-in mt-10 flex flex-wrap gap-4 justify-center" style={{ animationDelay: "540ms" }}>
             <Link to="/carte" className="btn btn-red">{t("home.hero.ctaMenu")}</Link>
             <a href={BUSINESS.deliveryUrl} target="_blank" rel="noreferrer" className="btn btn-outline">{t("home.hero.ctaOrder")}</a>
           </div>
         </div>
 
-        <div className="absolute bottom-7 sm:bottom-12 left-0 right-0 flex justify-center px-6">
+        <div data-hero-status className="absolute bottom-7 sm:bottom-12 left-0 right-0 flex justify-center px-6">
           <OpenStatus />
         </div>
       </section>
@@ -136,9 +174,20 @@ function Index() {
             </div>
           </div>
           <div className="rise order-1 md:order-2 relative">
-            <Arch src={storyWraps} alt={t("home.maison.imageAlt")} className="aspect-[4/5] max-w-md mx-auto" />
+            <div className="relative max-w-md mx-auto">
+              <Arch src={storyWraps} alt={t("home.maison.imageAlt")} className="aspect-[4/5]" />
+              <div className="stamp -top-8 -end-4 sm:-end-10" aria-hidden translate="no">
+                <svg viewBox="0 0 128 128">
+                  <defs><path id="stamp-circle" d="M64,64 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" /></defs>
+                  <text fill="currentColor" style={{ fontFamily: "var(--font-label)", fontWeight: 600, fontSize: 11.5, letterSpacing: "0.22em" }}>
+                    <textPath href="#stamp-circle">ROUTE 961 • STREET FOOD • LILLE •</textPath>
+                  </text>
+                </svg>
+                <b>961</b>
+              </div>
+            </div>
             {/* rating badge */}
-            <div className="absolute -bottom-6 start-0 sm:start-6 bg-[color:var(--wine-deep)] border border-[color:var(--cream)] px-5 py-4 shadow-2xl">
+            <div className="absolute -bottom-6 start-0 sm:start-6 z-[3] rounded-full bg-[color:var(--wine-deep)] border border-[color:var(--cream)] ps-4 pe-6 py-3 shadow-2xl">
               <div className="flex items-center gap-3">
                 <Stars className="text-[color:var(--sand)]" />
                 <div className="text-start">
@@ -159,19 +208,17 @@ function Index() {
           eyebrow={t("home.cravings.eyebrow")}
           title={<>{t("home.cravings.titlePre")}<em>{t("home.cravings.titleEm")}</em></>}
         />
-        <div className="mx-auto max-w-7xl mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 sm:gap-10">
-          {CRAVINGS.map((c) => {
+        <div className="mx-auto max-w-7xl mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12 sm:gap-10">
+          {CRAVINGS.map((c, i) => {
             const title = t(`carte.categoryLabels.${c.key}`);
             return (
               <Link key={c.key} to="/carte" search={{ cat: c.key }} className="rise group relative block">
-                <span
-                  aria-hidden
-                  className="pointer-events-none select-none absolute -top-9 -start-2 z-10 font-[family-name:var(--font-display)] font-bold text-7xl leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(247,235,221,0.45)]"
-                >
-                  {c.n}
-                </span>
-                <Arch src={c.img} alt={title} className="aspect-[3/4]" />
-                <div className="mt-5 text-center">
+                <div className={i % 2 ? "tilt-r" : "tilt-l"}>
+                  <Arch src={c.img} alt={title} className="aspect-[3/4]">
+                    <span aria-hidden className="num-tag">{c.n}<small>/0{CRAVINGS.length}</small></span>
+                  </Arch>
+                </div>
+                <div className="mt-6 text-center">
                   <h3 className="display text-2xl sm:text-3xl text-[color:var(--cream)] group-hover:text-white transition-colors">
                     {title}
                   </h3>
@@ -204,7 +251,7 @@ function Index() {
             <p className="mt-6 text-lg text-white/90 max-w-lg">{t("home.openWings.text")}</p>
             <ul className="mt-8 grid sm:grid-cols-3 gap-4 max-w-xl">
               {(t("home.openWings.facts", { returnObjects: true }) as { k: string; v: string }[]).map((f) => (
-                <li key={f.k} className="border border-white/40 px-4 py-3">
+                <li key={f.k} className="rounded-2xl border border-white/40 bg-white/[0.06] px-4 py-3">
                   <div className="font-[family-name:var(--font-label)] font-medium text-[0.62rem] uppercase tracking-[0.22em] text-white/75">{f.k}</div>
                   <div className="mt-1 font-[family-name:var(--font-display)] font-semibold text-xl uppercase" dir="auto">{f.v}</div>
                 </li>
