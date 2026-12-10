@@ -11,16 +11,23 @@ Oswald (the "ROUTE" wordmark), Outfit ("Destination liban") and Yellowtail (the 
 - `/` accueil · `/carte` la carte · `/infos` infos pratiques · `/sitemap.xml`
 - Languages: FR (default) · EN · AR (right to left), saved in localStorage `r961-lang`.
 
-## Develop
+## Lancer en local
+Il faut Node.js 20 ou plus récent.
+
 ```sh
 npm install
-npm run dev
-npm run build
+npm run local
 ```
+Ouvre http://localhost:8787 : c'est le build de production, servi par le moteur Cloudflare Workers en local (wrangler).
+
+Pour modifier le code avec rechargement automatique : `npm run dev` puis http://localhost:3000 (ou le port affiché).
+
+## Mettre en ligne (Cloudflare)
+`npm run deploy` (build puis `wrangler deploy`, demande une connexion au compte Cloudflare). Pas encore fait.
 
 ## Stack
 TanStack Start, React 19, Tailwind CSS v4, react-i18next, GSAP. Built for Cloudflare Workers
-(`wrangler.jsonc` name `route961`): `npm run build` then `npx wrangler deploy` (not done yet).
+(`wrangler.jsonc` name `route961`).
 
 ## Content
 - Facts, photos and reviews come from the restaurant's own Instagram (@route961.fr) and Google profile.
