@@ -18,13 +18,6 @@
     "Gambetta metro",
     "Delivery on Deliveroo"
   ],
-  "footer": {
-    "description": "Lebanese street food in Lille: sandwiches, burgers, wings and falafel, with a signature homemade sauce.",
-    "address": "Address",
-    "contact": "Contact",
-    "delivery": "Order on Deliveroo",
-    "location": "Lille · Gambetta"
-  },
   "notFound": {
     "eyebrow": "Wrong exit",
     "title": "404",
@@ -79,7 +72,6 @@
     "hero": {
       "eyebrow": "Lille · Gambetta",
       "script": "Destination Lebanon",
-      "subtitle": "Shawarma, shish taouk, burgers and wings, with our signature homemade sauce. On Place de la Nouvelle Aventure, a short walk from Gambetta metro.",
       "ctaMenu": "See the menu",
       "ctaOrder": "Order delivery",
       "imageAlt": "A Route 961 burger on its logo-printed paper"
@@ -97,8 +89,7 @@
     "cravings": {
       "eyebrow": "Your craving",
       "titlePre": "Four cravings, ",
-      "titleEm": "no detour.",
-      "subtitle": "Sandwich, burger, wings or falafel: every craving has its page on the menu."
+      "titleEm": "no detour."
     },
     "openWings": {
       "eyebrow": "Open Wings nights",

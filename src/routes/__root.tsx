@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { Nav, Footer, Ticker } from "@/components/brand";
+import { Nav, Ticker } from "@/components/brand";
 import i18n, { syncDocumentLanguage, useDetectedLanguage } from "@/i18n";
 import { SITE_URL } from "@/lib/site";
 
@@ -161,7 +161,6 @@ function RootComponent() {
       <main>
         <Outlet />
       </main>
-      <Footer />
     </QueryClientProvider>
   );
 }

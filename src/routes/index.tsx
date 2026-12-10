@@ -95,9 +95,6 @@ function Index() {
       <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden">
         <HeroSlides />
         <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--wine-deep)]/85 via-[color:var(--wine-deep)]/55 to-[color:var(--wine-deep)]/92" />
-        {/* inner cream frames */}
-        <div className="absolute inset-4 sm:inset-8 border border-[color:var(--cream)]/40 pointer-events-none" />
-        <div className="absolute inset-6 sm:inset-10 border border-[color:var(--cream)]/15 pointer-events-none" />
 
         <div className="relative z-10 text-center px-6 max-w-4xl py-24">
           <div className="eyebrow eyebrow-ruled">{t("home.hero.eyebrow")}</div>
@@ -109,9 +106,6 @@ function Index() {
             {t("home.hero.script")}
           </div>
           <Ornament className="mt-7" />
-          <p className="mt-6 text-lg sm:text-xl text-[color:var(--cream)]/90 max-w-xl mx-auto">
-            {t("home.hero.subtitle")}
-          </p>
           <div className="mt-10 flex flex-wrap gap-4 justify-center">
             <Link to="/carte" className="btn btn-red">{t("home.hero.ctaMenu")}</Link>
             <a href={BUSINESS.deliveryUrl} target="_blank" rel="noreferrer" className="btn btn-outline">{t("home.hero.ctaOrder")}</a>
@@ -164,9 +158,7 @@ function Index() {
         <SectionHead
           eyebrow={t("home.cravings.eyebrow")}
           title={<>{t("home.cravings.titlePre")}<em>{t("home.cravings.titleEm")}</em></>}
-        >
-          <p>{t("home.cravings.subtitle")}</p>
-        </SectionHead>
+        />
         <div className="mx-auto max-w-7xl mt-16 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-14 sm:gap-10">
           {CRAVINGS.map((c) => {
             const title = t(`carte.categoryLabels.${c.key}`);

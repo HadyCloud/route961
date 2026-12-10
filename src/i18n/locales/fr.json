@@ -18,13 +18,6 @@
     "Métro Gambetta",
     "Livraison Deliveroo"
   ],
-  "footer": {
-    "description": "Street food libanaise à Lille : sandwichs, burgers, wings et falafels, avec une sauce signature faite maison.",
-    "address": "Adresse",
-    "contact": "Contact",
-    "delivery": "Commander sur Deliveroo",
-    "location": "Lille · Gambetta"
-  },
   "notFound": {
     "eyebrow": "Mauvaise sortie",
     "title": "404",
@@ -79,7 +72,6 @@
     "hero": {
       "eyebrow": "Lille · Gambetta",
       "script": "Destination Liban",
-      "subtitle": "Shawarma, shish taouk, burgers et wings, relevés d'une sauce signature faite maison. Place de la Nouvelle Aventure, à deux pas du métro Gambetta.",
       "ctaMenu": "Découvrir la carte",
       "ctaOrder": "Commander en livraison",
       "imageAlt": "Un burger Route 961 posé sur son papier imprimé au logo"
@@ -97,8 +89,7 @@
     "cravings": {
       "eyebrow": "Votre envie",
       "titlePre": "Quatre envies, ",
-      "titleEm": "zéro détour.",
-      "subtitle": "Sandwich, burger, wings ou falafels : chaque envie a sa page sur la carte."
+      "titleEm": "zéro détour."
     },
     "openWings": {
       "eyebrow": "Les soirées Open Wings",

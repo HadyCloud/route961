@@ -18,13 +18,6 @@
     "مترو Gambetta",
     "توصيل عبر Deliveroo"
   ],
-  "footer": {
-    "description": "أكل الشارع اللبناني في ليل: ساندويشات، برغر، وينغز وفلافل، مع صلصتنا الخاصة المصنوعة في البيت.",
-    "address": "العنوان",
-    "contact": "تواصل معنا",
-    "delivery": "اطلب عبر Deliveroo",
-    "location": "ليل · Gambetta"
-  },
   "notFound": {
     "eyebrow": "مخرج خاطئ",
     "title": "404",
@@ -79,7 +72,6 @@
     "hero": {
       "eyebrow": "ليل · Gambetta",
       "script": "وجهتك لبنان",
-      "subtitle": "شاورما، شيش طاووق، برغر ووينغز، مع صلصتنا الخاصة المصنوعة في البيت. في ساحة Nouvelle Aventure، على بعد خطوات من مترو Gambetta.",
       "ctaMenu": "اكتشف القائمة",
       "ctaOrder": "اطلب توصيلًا",
       "imageAlt": "برغر من Route 961 على ورق مطبوع بالشعار"
@@ -97,8 +89,7 @@
     "cravings": {
       "eyebrow": "على ذوقك",
       "titlePre": "أربع شهيّات، ",
-      "titleEm": "دون أي تحويلة.",
-      "subtitle": "ساندويش، برغر، وينغز أو فلافل: لكل شهية صفحتها في القائمة."
+      "titleEm": "دون أي تحويلة."
     },
     "openWings": {
       "eyebrow": "سهرات Open Wings",

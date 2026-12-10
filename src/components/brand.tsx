@@ -298,48 +298,6 @@ export function Nav() {
   );
 }
 
-/* ---------- Footer ---------- */
-export function Footer() {
-  const { t } = useTranslation();
-  return (
-    <footer className="bg-check-deep hairline text-[color:var(--cream)]/80">
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-16 grid gap-12 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <Wordmark className="text-[3rem]" />
-          <p className="mt-6 max-w-sm text-[color:var(--cream)]/70">{t("footer.description")}</p>
-          <Ornament className="mt-6 justify-start" />
-        </div>
-        <div>
-          <div className="eyebrow">{t("footer.address")}</div>
-          <p className="mt-4"><bdi>{BUSINESS.address}</bdi></p>
-          <p className="mt-1 text-[color:var(--cream)]/60">{t("common.metro")}</p>
-          <div className="mt-4"><OpenStatus /></div>
-        </div>
-        <div>
-          <div className="eyebrow">{t("footer.contact")}</div>
-          <p className="mt-4">
-            <a href={BUSINESS.phoneHref} className="hover:text-white" dir="ltr">{BUSINESS.phone}</a>
-          </p>
-          <p className="mt-1">
-            <a href={BUSINESS.instagramUrl} target="_blank" rel="noreferrer" className="hover:text-white" dir="ltr">
-              Instagram {BUSINESS.instagram}
-            </a>
-          </p>
-          <p className="mt-1">
-            <a href={BUSINESS.deliveryUrl} target="_blank" rel="noreferrer" className="hover:text-white">
-              {t("footer.delivery")}
-            </a>
-          </p>
-        </div>
-      </div>
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 py-6 hairline flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[color:var(--cream)]/50 font-[family-name:var(--font-label)] uppercase tracking-[0.25em]">
-        <span>© {new Date().getFullYear()} Route 961</span>
-        <span>{t("footer.location")}</span>
-      </div>
-    </footer>
-  );
-}
-
 /* ---------- Reveal on scroll ---------- */
 export function useReveal() {
   const ref = useRef<HTMLDivElement | null>(null);
