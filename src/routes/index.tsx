@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation } from "react-i18next";
+import { ReservationSection } from "@/components/reservation";
 import { Arch, SectionHead, Watermark, Stars, BUSINESS, OpenStatus, FindUs, Wordmark, useReveal } from "@/components/brand";
 import { REVIEWS } from "@/data/reviews";
 import { SITE_URL } from "@/lib/site";
@@ -261,7 +262,8 @@ function Index() {
               ))}
             </ul>
             <div className="mt-10 flex flex-wrap gap-4">
-              <a href={BUSINESS.phoneHref} className="btn btn-cream">{t("home.openWings.ctaCall")} <span dir="ltr">{BUSINESS.phone}</span></a>
+              <a href="#reserver" className="btn btn-cream">{t("home.openWings.ctaCall")}</a>
+              <a href={BUSINESS.phoneHref} className="btn btn-outline !border-white !text-white"><span dir="ltr">{BUSINESS.phone}</span></a>
               <a href={BUSINESS.instagramUrl} target="_blank" rel="noreferrer" className="btn btn-outline !border-white !text-white">
                 {t("home.openWings.ctaFollow")}
               </a>
@@ -269,6 +271,9 @@ function Index() {
           </div>
         </div>
       </section>
+
+      {/* ---------- RESERVATION (Locabey) ---------- */}
+      <ReservationSection />
 
       {/* ---------- REVIEWS ---------- */}
       <section className="has-wm py-14 sm:py-20 bg-check-deep">
