@@ -109,7 +109,6 @@
         }
       ],
       "ctaCall": "Réserver",
-      "ctaFollow": "Les dates sur Instagram",
       "imageAlt": "Une wing trempée dans la sauce au-dessus d'un panier de wings Route 961"
     },
     "reviews": {
@@ -123,9 +122,7 @@
       "mapTitle": "Plan d'accès, Route 961, Lille"
     },
     "reserve": {
-      "eyebrow": "Réservation",
-      "title": "Réservez votre table",
-      "text": "Choisissez le jour, l'heure et le nombre de personnes : votre table est confirmée tout de suite."
+      "title": "Réservez votre table"
     }
   },
   "carte": {
@@ -237,7 +234,7 @@
       "titlePre": "Le Liban, ",
       "titleEm": "à Lille.",
       "p1": "Route 961, c'est la street food libanaise version Lille : des sandwichs généreux, des burgers, des wings et des falafels, servis avec le sourire et une sauce signature faite maison.",
-      "p2": "On passe pour une petite faim, on reste pour la meilleure pause de la journée. Sur place, à emporter ou en livraison, chaque commande prend la même direction.",
+      "p2": "On passe pour une petite faim, on reste pour la meilleure pause de la journée.",
       "quote": "Get your hands dirty.",
       "imageAlt": "Deux amies partagent leurs wraps chez Route 961"
     },

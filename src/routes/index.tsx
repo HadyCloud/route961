@@ -264,9 +264,6 @@ function Index() {
             <div className="mt-10 flex flex-wrap gap-4">
               <a href="#reserver" className="btn btn-cream">{t("home.openWings.ctaCall")}</a>
               <a href={BUSINESS.phoneHref} className="btn btn-outline !border-white !text-white"><span dir="ltr">{BUSINESS.phone}</span></a>
-              <a href={BUSINESS.instagramUrl} target="_blank" rel="noreferrer" className="btn btn-outline !border-white !text-white">
-                {t("home.openWings.ctaFollow")}
-              </a>
             </div>
           </div>
         </div>

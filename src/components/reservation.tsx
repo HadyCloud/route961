@@ -21,9 +21,7 @@ export function ReservationSection() {
   return (
     <section id="reserver" className="has-wm py-14 sm:py-20 px-5 sm:px-8 scroll-mt-20">
       <div className="mx-auto max-w-3xl">
-        <div className="eyebrow text-center">{t("home.reserve.eyebrow")}</div>
-        <h2 className="display mt-4 text-center text-5xl sm:text-6xl">{t("home.reserve.title")}</h2>
-        <p className="mt-4 text-center text-lg opacity-90">{t("home.reserve.text")}</p>
+        <h2 className="display text-center text-5xl sm:text-6xl">{t("home.reserve.title")}</h2>
         <div className="mt-10 rounded-[1.5rem] bg-[color:var(--cream)] p-3 sm:p-6">
           <div
             key={lang}

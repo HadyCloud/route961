@@ -109,7 +109,6 @@
         }
       ],
       "ctaCall": "Book",
-      "ctaFollow": "Dates on Instagram",
       "imageAlt": "A wing dipped in sauce above a basket of Route 961 wings"
     },
     "reviews": {
@@ -123,9 +122,7 @@
       "mapTitle": "Map, Route 961, Lille"
     },
     "reserve": {
-      "eyebrow": "Booking",
-      "title": "Book your table",
-      "text": "Pick the day, the time and how many you are: your table is confirmed right away."
+      "title": "Book your table"
     }
   },
   "carte": {
@@ -237,7 +234,7 @@
       "titlePre": "Lebanon, ",
       "titleEm": "in Lille.",
       "p1": "Route 961 is Lebanese street food, Lille style: generous sandwiches, burgers, wings and falafel, served with a smile and a signature homemade sauce.",
-      "p2": "You drop by for a little hunger and stay for the best break of the day. Eat in, take away or delivery: every order heads the same way.",
+      "p2": "You drop by for a little hunger and stay for the best break of the day.",
       "quote": "Get your hands dirty.",
       "imageAlt": "Two friends sharing wraps at Route 961"
     },
