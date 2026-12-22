@@ -121,6 +121,11 @@
       "titlePre": "Take a ",
       "titleEm": "little detour.",
       "mapTitle": "Map, Route 961, Lille"
+    },
+    "reserve": {
+      "eyebrow": "Booking",
+      "title": "Book your table",
+      "text": "Pick the day, the time and how many you are: your table is confirmed right away."
     }
   },
   "carte": {

@@ -121,6 +121,11 @@
       "titlePre": "Faites un ",
       "titleEm": "petit détour.",
       "mapTitle": "Plan d'accès, Route 961, Lille"
+    },
+    "reserve": {
+      "eyebrow": "Réservation",
+      "title": "Réservez votre table",
+      "text": "Choisissez le jour, l'heure et le nombre de personnes : votre table est confirmée tout de suite."
     }
   },
   "carte": {
