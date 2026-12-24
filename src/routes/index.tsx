@@ -51,7 +51,7 @@ function HeroSlides() {
   const [idx, setIdx] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setIdx((i) => (i + 1) % HERO_SLIDES.length), 3500);
+    const id = window.setInterval(() => setIdx((i) => (i + 1) % HERO_SLIDES.length), 2450);
     return () => window.clearInterval(id);
   }, []);
   return (
@@ -164,7 +164,15 @@ function Index() {
               {t("home.maison.title1")}<br /><em>{t("home.maison.title2")}</em>
             </h2>
             <div className="mt-6 space-y-4 text-[color:var(--cream)]/85 leading-relaxed">
-              <p>{t("home.maison.p1")}</p>
+              {(() => {
+                const full = t("home.maison.p1");
+                const cut = full.lastIndexOf(". ", full.length - 3) + 1;
+                return cut > 0 ? (
+                  <p>{full.slice(0, cut)} <span className="max-md:block">{full.slice(cut + 1)}</span></p>
+                ) : (
+                  <p>{full}</p>
+                );
+              })()}
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-5">
               <Link to="/infos" className="btn btn-red">{t("home.maison.cta")}</Link>
@@ -233,29 +241,32 @@ function Index() {
       </section>
 
       {/* ---------- OPEN WINGS (the red poster) ---------- */}
-      <section className="has-wm bg-red py-14 sm:py-20 px-5 sm:px-8 text-white">
+      <section className="has-wm bg-red py-9 md:py-20 px-5 sm:px-8 text-white">
         <Watermark pos="start" />
-        <div className="mx-auto max-w-6xl grid md:grid-cols-[1fr_1.1fr] gap-14 md:gap-20 items-center">
+        <div className="mx-auto max-w-6xl grid md:grid-cols-[1fr_1.1fr] gap-6 md:gap-20 items-center">
           <div className="rise">
-            <Arch src={openWings} alt={t("home.openWings.imageAlt")} className="aspect-[4/5] max-w-sm mx-auto !border-white" />
+            <Arch src={openWings} alt={t("home.openWings.imageAlt")} className="aspect-[16/9] md:aspect-[4/5] max-w-sm mx-auto !border-white" />
           </div>
           <div className="rise">
             <div className="eyebrow !text-white/85">{t("home.openWings.eyebrow")}</div>
-            <h2 className="display mt-4 text-6xl sm:text-7xl text-white">
-              {t("home.openWings.title1")}<br />
-              <em className="!text-[color:var(--cream)]">{t("home.openWings.title2")}</em>
-            </h2>
-            <div className="mt-6 h-px w-24 bg-white/60" />
-            <p className="mt-6 text-lg text-white/90 max-w-lg">{t("home.openWings.text")}</p>
-            <ul className="mt-8 grid sm:grid-cols-3 gap-4 max-w-xl">
+            <div className="mt-3 md:mt-4 flex items-end justify-between gap-3">
+              <h2 className="display text-5xl sm:text-7xl text-white">
+                {t("home.openWings.title1")}<br />
+                <em className="!text-[color:var(--cream)]">{t("home.openWings.title2")}</em>
+              </h2>
+              <a href="#reserver" className="btn btn-cream md:hidden shrink-0 !px-5 !min-h-[44px] mb-1">{t("home.openWings.ctaCall")}</a>
+            </div>
+            <div className="mt-6 h-px w-24 bg-white/60 hidden md:block" />
+            <p className="mt-3 md:mt-6 text-base md:text-lg text-white/90 max-w-lg">{t("home.openWings.text")}</p>
+            <ul className="mt-4 md:mt-8 grid grid-cols-3 gap-2 md:gap-4 max-w-xl">
               {(t("home.openWings.facts", { returnObjects: true }) as { k: string; v: string }[]).map((f) => (
-                <li key={f.k} className="rounded-2xl border border-white/40 bg-white/[0.06] px-4 py-3">
-                  <div className="font-[family-name:var(--font-label)] font-medium text-[0.62rem] uppercase tracking-[0.22em] text-white/75">{f.k}</div>
-                  <div className="mt-1 font-[family-name:var(--font-display)] font-semibold text-xl uppercase" dir="auto">{f.v}</div>
+                <li key={f.k} className="rounded-2xl border border-white/40 bg-white/[0.06] px-2.5 py-2 md:px-4 md:py-3">
+                  <div className="font-[family-name:var(--font-label)] font-medium text-[0.52rem] md:text-[0.62rem] uppercase tracking-[0.12em] md:tracking-[0.22em] text-white/75 whitespace-nowrap">{f.k}</div>
+                  <div className="mt-1 font-[family-name:var(--font-display)] font-semibold text-[0.95rem] md:text-xl uppercase whitespace-nowrap" dir="auto">{f.v}</div>
                 </li>
               ))}
             </ul>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-10 hidden md:flex flex-wrap gap-4">
               <a href="#reserver" className="btn btn-cream">{t("home.openWings.ctaCall")}</a>
               <a href={BUSINESS.phoneHref} className="btn btn-outline !border-white !text-white"><span dir="ltr">{BUSINESS.phone}</span></a>
             </div>

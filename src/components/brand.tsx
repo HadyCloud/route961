@@ -250,7 +250,7 @@ export function FindUs({ eyebrow, titlePre, titleEm, tone = "deep", className = 
             </div>
           </div>
 
-          <OpenStatus className="status-bar" />
+          <OpenStatus className="status-bar max-md:!hidden" />
 
           <div className="find-actions">
             <a className="btn btn-red" href={BUSINESS.directionsUrl} target="_blank" rel="noreferrer">
