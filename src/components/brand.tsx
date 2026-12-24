@@ -109,7 +109,6 @@ export function Ticker() {
   ]);
   return (
     <div className="ticker">
-      <OpenStatus className="ticker-status" />
       <div className="ticker-marquee" aria-hidden>
         <div className="ticker-track">
           {row}
@@ -271,31 +270,58 @@ const LANGUAGE_LABELS: Record<Lang, string> = { fr: "FR", en: "EN", ar: "عرب�
 
 export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const { i18n, t } = useTranslation();
-  const current = i18n.language as Lang;
+  const current = (SUPPORTED_LANGUAGES.includes(i18n.language as Lang) ? i18n.language : "fr") as Lang;
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent | TouchEvent) => {
+      if (box.current && !box.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("touchstart", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("touchstart", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
   return (
-    <div
-      className={`flex items-center gap-1 font-[family-name:var(--font-label)] font-medium text-[0.72rem] tracking-[0.12em] ${className}`}
-      role="group"
-      aria-label={t("nav.language")}
-    >
-      {SUPPORTED_LANGUAGES.map((lang, i) => (
-        <span key={lang} className="flex items-center gap-1">
-          {i > 0 ? <span className="text-[color:var(--cream)]/30" aria-hidden>·</span> : null}
-          <button
-            type="button"
-            onClick={() => setLanguage(lang)}
-            aria-pressed={current === lang}
-            lang={lang}
-            className={
-              current === lang
-                ? "text-white underline decoration-[color:var(--red-bright)] decoration-2 underline-offset-[6px] px-1"
-                : "text-[color:var(--cream)]/60 hover:text-white transition-colors px-1"
-            }
-          >
-            {LANGUAGE_LABELS[lang]}
-          </button>
-        </span>
-      ))}
+    <div ref={box} className={`lang ${className}`}>
+      <button
+        type="button"
+        className="lang-btn"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={t("nav.language")}
+        onClick={() => setOpen((o) => !o)}
+      >
+        <span lang={current}>{LANGUAGE_LABELS[current]}</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden className={open ? "rotate-180" : ""}>
+          <path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+      {open ? (
+        <ul className="lang-list" role="listbox" aria-label={t("nav.language")}>
+          {SUPPORTED_LANGUAGES.map((lang) => (
+            <li key={lang} role="option" aria-selected={current === lang}>
+              <button
+                type="button"
+                lang={lang}
+                className={current === lang ? "on" : ""}
+                onClick={() => {
+                  setLanguage(lang);
+                  setOpen(false);
+                }}
+              >
+                {LANGUAGE_LABELS[lang]}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   );
 }
@@ -328,6 +354,7 @@ export function Nav() {
           <Wordmark className="text-[2.1rem] sm:text-[2.4rem]" />
         </Link>
         <div className="hidden md:flex items-center gap-8">
+          <OpenStatus className="nav-status max-lg:!hidden" />
           <Link to="/" className={linkCls} activeOptions={{ exact: true }} activeProps={activeProps}>{t("nav.home")}</Link>
           <Link to="/carte" className={linkCls} activeProps={activeProps}>{t("nav.menu")}</Link>
           <Link to="/infos" className={linkCls} activeProps={activeProps}>{t("nav.infos")}</Link>
@@ -359,6 +386,9 @@ export function Nav() {
           </button>
         </div>
       </nav>
+      <div className="lg:hidden nav-status-row">
+        <OpenStatus className="nav-status" />
+      </div>
       {open ? (
         <div className="md:hidden hairline bg-[color:var(--wine-deep)]">
           <div className="mx-auto max-w-7xl px-5 py-6 flex flex-col gap-5">
