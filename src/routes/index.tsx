@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation } from "react-i18next";
 import { ReservationSection } from "@/components/reservation";
-import { Arch, SectionHead, Watermark, Stars, BUSINESS, OpenStatus, FindUs, Wordmark, useReveal } from "@/components/brand";
+import { Arch, SectionHead, Watermark, Stars, BUSINESS, FindUs, Wordmark, useReveal } from "@/components/brand";
 import { REVIEWS } from "@/data/reviews";
 import { SITE_URL } from "@/lib/site";
 import { useDetectedLanguage } from "@/i18n";
@@ -51,7 +51,7 @@ function HeroSlides() {
   const [idx, setIdx] = useState(0);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const id = window.setInterval(() => setIdx((i) => (i + 1) % HERO_SLIDES.length), 6000);
+    const id = window.setInterval(() => setIdx((i) => (i + 1) % HERO_SLIDES.length), 3500);
     return () => window.clearInterval(id);
   }, []);
   return (
@@ -94,8 +94,7 @@ function useHeroScroll() {
         .to(el.querySelector("[data-hero-wm]"), { xPercent: rtl ? 22 : -22 }, 0)
         .to(el.querySelector(".wm-route"), { xPercent: -18 }, 0)
         .to(el.querySelector(".wm-961"), { xPercent: 18 }, 0)
-        .to(el.querySelector("[data-hero-content]"), { yPercent: -18, opacity: 0, scale: 0.94 }, 0)
-        .to(el.querySelector("[data-hero-status]"), { opacity: 0, y: 30, duration: 0.3 }, 0);
+        .to(el.querySelector("[data-hero-content]"), { yPercent: -18, opacity: 0, scale: 0.94 }, 0);
     });
     return () => mm.revert();
   }, []);
@@ -153,10 +152,6 @@ function Index() {
             <a href={BUSINESS.deliveryUrl} target="_blank" rel="noreferrer" className="btn btn-outline">{t("home.hero.ctaOrder")}</a>
           </div>
         </div>
-
-        <div data-hero-status className="absolute bottom-7 sm:bottom-12 left-0 right-0 flex justify-center px-6">
-          <OpenStatus />
-        </div>
       </section>
 
       {/* ---------- LA MAISON ---------- */}
@@ -170,7 +165,6 @@ function Index() {
             </h2>
             <div className="mt-6 space-y-4 text-[color:var(--cream)]/85 leading-relaxed">
               <p>{t("home.maison.p1")}</p>
-              <p>{t("home.maison.p2")}</p>
             </div>
             <div className="mt-10 flex flex-wrap items-center gap-5">
               <Link to="/infos" className="btn btn-red">{t("home.maison.cta")}</Link>

@@ -108,10 +108,13 @@ export function Ticker() {
     <span key={`s-${i}`} aria-hidden className="text-white/70">✦</span>,
   ]);
   return (
-    <div className="ticker" aria-hidden>
-      <div className="ticker-track">
-        {row}
-        {row}
+    <div className="ticker">
+      <OpenStatus className="ticker-status" />
+      <div className="ticker-marquee" aria-hidden>
+        <div className="ticker-track">
+          {row}
+          {row}
+        </div>
       </div>
     </div>
   );

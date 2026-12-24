@@ -405,11 +405,26 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
 
 /* ---------- Ticker (the red banner of the posters) ---------- */
 .ticker {
-  overflow: hidden;
+  display: flex;
+  align-items: center;
   background: var(--red);
   border-bottom: 1px solid rgba(0,0,0,0.25);
-  padding: 0.5rem 0;
   direction: ltr;
+}
+.ticker-marquee { flex: 1; min-width: 0; overflow: hidden; padding: 0.5rem 0; }
+.status-pill.ticker-status {
+  flex-shrink: 0;
+  align-self: stretch;
+  border: 0;
+  border-radius: 0;
+  background: var(--wine-deep);
+  padding: 0 1rem;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  direction: ltr;
+}
+@media (max-width: 560px) {
+  .status-pill.ticker-status { padding: 0 0.75rem; font-size: 0.6rem; letter-spacing: 0.08em; }
 }
 .ticker-track {
   display: inline-flex;
@@ -501,7 +516,7 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
   position: absolute;
   inset: 0;
   opacity: 0;
-  transition: opacity 1400ms ease;
+  transition: opacity 800ms ease;
 }
 .hero-slide.on { opacity: 1; }
 .hero-slide img {
@@ -510,7 +525,7 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
   object-fit: cover;
   transform: scale(1.04);
 }
-.hero-slide.on img { animation: kenburns 9s ease-out forwards; }
+.hero-slide.on img { animation: kenburns 5s ease-out forwards; }
 @keyframes kenburns {
   from { transform: scale(1.04); }
   to { transform: scale(1.14); }
