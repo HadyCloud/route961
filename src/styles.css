@@ -420,6 +420,13 @@ html[lang="ar"] h1 em, html[lang="ar"] h2 em, html[lang="ar"] h3 em { font-famil
   letter-spacing: 0.14em;
   white-space: nowrap;
 }
+.st-text { display: inline; }
+@media (max-width: 767px) {
+  .nav-status-inline { gap: 0.4rem; }
+  .nav-status-inline .st-text { display: inline-flex; flex-direction: column; line-height: 1.25; font-size: 0.56rem; letter-spacing: 0.08em; }
+  .nav-status-inline .st-sep { display: none; }
+  header nav { gap: 0.5rem; }
+}
 .nav-status-row {
   display: flex;
   justify-content: center;

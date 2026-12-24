@@ -160,7 +160,14 @@ export function OpenStatus({ className = "" }: { className?: string }) {
   return (
     <span className={`status-pill ${state.open ? "open" : "closed"} ${className}`} role="status">
       <i />
-      {label}
+      {(() => {
+        const [a, ...rest] = label.split(" · ");
+        return rest.length ? (
+          <span className="st-text"><span>{a}</span><span className="st-sep" aria-hidden> · </span><span>{rest.join(" · ")}</span></span>
+        ) : (
+          label
+        );
+      })()}
     </span>
   );
 }
@@ -350,7 +357,7 @@ export function Nav() {
         aria-label={t("nav.label")}
         className="mx-auto max-w-7xl px-5 sm:px-8 py-3.5 flex items-center justify-between gap-6"
       >
-        <Link to="/" className="flex items-center group" aria-label={t("nav.backHome")}>
+        <Link to="/" className="flex items-center group shrink-0" aria-label={t("nav.backHome")}>
           <Wordmark className="text-[2.1rem] sm:text-[2.4rem]" />
         </Link>
         <div className="hidden md:flex items-center gap-8">
@@ -363,7 +370,8 @@ export function Nav() {
             {t("nav.order")}
           </a>
         </div>
-        <div className="md:hidden flex items-center gap-2">
+        <div className="md:hidden flex items-center gap-2 ms-auto">
+          <OpenStatus className="nav-status nav-status-inline" />
           <LanguageSwitcher />
           <button
             type="button"
@@ -386,7 +394,7 @@ export function Nav() {
           </button>
         </div>
       </nav>
-      <div className="lg:hidden nav-status-row">
+      <div className="hidden md:flex lg:hidden nav-status-row">
         <OpenStatus className="nav-status" />
       </div>
       {open ? (
