@@ -1,0 +1,555 @@
+{
+  "version": 1,
+  "languages": [
+    "fr",
+    "en",
+    "ar"
+  ],
+  "tags": {
+    "signature": "Signature",
+    "new": "Nouveau",
+    "vegetarian": "Végétarien"
+  },
+  "categories": [
+    {
+      "id": "sandwichs",
+      "name": {
+        "fr": "Sandwichs",
+        "en": "Sandwiches",
+        "ar": "ساندويشات"
+      },
+      "priceLabels": [
+        {
+          "fr": "Seul",
+          "en": "On its own",
+          "ar": "بمفرده"
+        },
+        {
+          "fr": "En menu",
+          "en": "Meal deal",
+          "ar": "كوجبة"
+        }
+      ],
+      "site": {
+        "photo": "src/assets/img/cat-sandwichs.webp",
+        "note": "menu"
+      },
+      "items": [
+        {
+          "id": "shawarma",
+          "name": {
+            "fr": "Shawarma poulet",
+            "en": "Chicken shawarma",
+            "ar": "شاورما دجاج"
+          },
+          "description": {
+            "fr": "De la broche au pain libanais, avec la sauce maison.",
+            "en": "From the spit to the Lebanese bread, with the house sauce.",
+            "ar": "من السيخ إلى الخبز اللبناني، مع صلصة البيت."
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "Seul",
+                "en": "On its own",
+                "ar": "بمفرده"
+              },
+              "amount": 1050
+            },
+            {
+              "label": {
+                "fr": "En menu",
+                "en": "Meal deal",
+                "ar": "كوجبة"
+              },
+              "amount": 1450
+            }
+          ],
+          "tags": [
+            "signature"
+          ],
+          "photo": {
+            "small": "src/assets/img/dish-shawarma.webp",
+            "large": "src/assets/img/dish-shawarma.webp"
+          }
+        },
+        {
+          "id": "shish-taouk",
+          "name": {
+            "fr": "Shish taouk",
+            "en": "Shish taouk",
+            "ar": "شيش طاووق"
+          },
+          "description": {
+            "fr": "Poulet mariné et grillé, roulé dans le pain libanais.",
+            "en": "Marinated grilled chicken, rolled in Lebanese bread.",
+            "ar": "دجاج متبّل ومشوي، ملفوف بالخبز اللبناني."
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "Seul",
+                "en": "On its own",
+                "ar": "بمفرده"
+              },
+              "amount": 1050
+            },
+            {
+              "label": {
+                "fr": "En menu",
+                "en": "Meal deal",
+                "ar": "كوجبة"
+              },
+              "amount": 1450
+            }
+          ]
+        },
+        {
+          "id": "caesar",
+          "name": {
+            "fr": "Chicken Caesar wrap",
+            "en": "Chicken Caesar wrap",
+            "ar": "راب تشيكن سيزر"
+          },
+          "description": {
+            "fr": "Le classique Caesar, version wrap.",
+            "en": "The Caesar classic, as a wrap.",
+            "ar": "السيزر الكلاسيكي على شكل راب."
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "Seul",
+                "en": "On its own",
+                "ar": "بمفرده"
+              },
+              "amount": 950
+            },
+            {
+              "label": {
+                "fr": "En menu",
+                "en": "Meal deal",
+                "ar": "كوجبة"
+              },
+              "amount": 1390
+            }
+          ]
+        },
+        {
+          "id": "veggy",
+          "name": {
+            "fr": "Veggy wrap",
+            "en": "Veggy wrap",
+            "ar": "راب نباتي"
+          },
+          "description": {
+            "fr": "Wrap aux falafels, 100 % végétarien.",
+            "en": "Falafel wrap, 100% vegetarian.",
+            "ar": "راب بالفلافل، نباتي بالكامل."
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "Seul",
+                "en": "On its own",
+                "ar": "بمفرده"
+              },
+              "amount": 850
+            },
+            {
+              "label": {
+                "fr": "En menu",
+                "en": "Meal deal",
+                "ar": "كوجبة"
+              },
+              "amount": 1190
+            }
+          ],
+          "tags": [
+            "vegetarian"
+          ]
+        },
+        {
+          "id": "king-961",
+          "name": {
+            "fr": "King 961",
+            "en": "King 961",
+            "ar": "كينغ 961"
+          },
+          "description": {
+            "fr": "Le shawarma n°1 : shawarma, frites, cornichons, sauce à l'ail et pain libanais.",
+            "en": "The no. 1 shawarma: shawarma, fries, pickles, garlic sauce and Lebanese bread.",
+            "ar": "الشاورما رقم 1: شاورما، بطاطا مقلية، مخلل، صلصة الثوم وخبز لبناني."
+          },
+          "prices": [],
+          "tags": [
+            "new"
+          ]
+        },
+        {
+          "id": "sandwich-xl",
+          "name": {
+            "fr": "Sandwich XL",
+            "en": "XL sandwich",
+            "ar": "ساندويش XL"
+          },
+          "description": {
+            "fr": "Même goût, même plaisir… mais en beaucoup plus grand.",
+            "en": "Same taste, same pleasure… just a LOT bigger.",
+            "ar": "نفس الطعم، نفس المتعة… لكن بحجم أكبر بكثير."
+          },
+          "prices": [],
+          "tags": [
+            "new"
+          ],
+          "photo": {
+            "small": "src/assets/img/dish-sandwich-xl.webp",
+            "large": "src/assets/img/dish-sandwich-xl.webp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "burgers",
+      "name": {
+        "fr": "Burgers",
+        "en": "Burgers",
+        "ar": "برغر"
+      },
+      "priceLabels": [
+        {
+          "fr": "Seul",
+          "en": "On its own",
+          "ar": "بمفرده"
+        },
+        {
+          "fr": "En menu",
+          "en": "Meal deal",
+          "ar": "كوجبة"
+        }
+      ],
+      "site": {
+        "photo": "src/assets/img/cat-burgers.webp",
+        "note": "menu"
+      },
+      "items": [
+        {
+          "id": "burger-961",
+          "name": {
+            "fr": "961 Burger",
+            "en": "961 Burger",
+            "ar": "برغر 961"
+          },
+          "description": {
+            "fr": "Le burger signature de la maison, monté étape par étape.",
+            "en": "The house signature burger, built step by step.",
+            "ar": "برغر البيت المميز، يُبنى خطوة بخطوة."
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "Seul",
+                "en": "On its own",
+                "ar": "بمفرده"
+              },
+              "amount": 1150
+            },
+            {
+              "label": {
+                "fr": "En menu",
+                "en": "Meal deal",
+                "ar": "كوجبة"
+              },
+              "amount": 1590
+            }
+          ],
+          "tags": [
+            "signature"
+          ],
+          "photo": {
+            "small": "src/assets/img/dish-burger-961.webp",
+            "large": "src/assets/img/dish-burger-961.webp"
+          }
+        },
+        {
+          "id": "libanais",
+          "name": {
+            "fr": "Burger à la libanaise",
+            "en": "Lebanese-style burger",
+            "ar": "برغر على الطريقة اللبنانية"
+          },
+          "description": {
+            "fr": "Viande aux épices orientales, coleslaw et sauce maison.",
+            "en": "Meat with oriental spices, coleslaw and house sauce.",
+            "ar": "لحم بالبهارات الشرقية، كول سلو وصلصة البيت."
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "Seul",
+                "en": "On its own",
+                "ar": "بمفرده"
+              },
+              "amount": 1150
+            },
+            {
+              "label": {
+                "fr": "En menu",
+                "en": "Meal deal",
+                "ar": "كوجبة"
+              },
+              "amount": 1590
+            }
+          ]
+        },
+        {
+          "id": "double-patty",
+          "name": {
+            "fr": "Double Patty",
+            "en": "Double Patty",
+            "ar": "دبل باتي"
+          },
+          "description": {
+            "fr": "Deux steaks bien juteux et du fromage fondant.",
+            "en": "Two juicy patties and melted cheese.",
+            "ar": "قطعتا لحم طريّتان وجبن ذائب."
+          },
+          "prices": [],
+          "tags": [
+            "new"
+          ],
+          "photo": {
+            "small": "src/assets/img/dish-double-patty.webp",
+            "large": "src/assets/img/dish-double-patty.webp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wings",
+      "name": {
+        "fr": "Wings",
+        "en": "Wings",
+        "ar": "وينغز"
+      },
+      "site": {
+        "photo": "src/assets/img/cat-wings.webp",
+        "note": "wings"
+      },
+      "items": [
+        {
+          "id": "wings-961",
+          "name": {
+            "fr": "961 Wings",
+            "en": "961 Wings",
+            "ar": "وينغز 961"
+          },
+          "description": {
+            "fr": "Au choix : 961, Garlic love ou Barbecue chill.",
+            "en": "Your choice: 961, Garlic love or Barbecue chill.",
+            "ar": "اختر: 961 أو Garlic love أو Barbecue chill."
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "8 pcs",
+                "en": "8 pcs",
+                "ar": "8 pcs"
+              },
+              "amount": 1090
+            },
+            {
+              "label": {
+                "fr": "10 pcs",
+                "en": "10 pcs",
+                "ar": "10 pcs"
+              },
+              "amount": 1290
+            },
+            {
+              "label": {
+                "fr": "12 pcs",
+                "en": "12 pcs",
+                "ar": "12 pcs"
+              },
+              "amount": 1490
+            }
+          ],
+          "tags": [
+            "signature"
+          ],
+          "photo": {
+            "small": "src/assets/img/dish-wings.webp",
+            "large": "src/assets/img/dish-wings.webp"
+          }
+        },
+        {
+          "id": "open-wings",
+          "name": {
+            "fr": "Open Wings à volonté",
+            "en": "All-you-can-eat Open Wings",
+            "ar": "Open Wings بلا حدود"
+          },
+          "description": {
+            "fr": "Certains soirs, sur réservation au 03 63 66 23 22. Dates annoncées sur Instagram.",
+            "en": "On selected nights, booking on 03 63 66 23 22. Dates announced on Instagram.",
+            "ar": "في بعض الأمسيات، بالحجز على 03 63 66 23 22. المواعيد على إنستغرام."
+          },
+          "prices": [
+            {
+              "label": {
+                "fr": "/ pers.",
+                "en": "/ pers.",
+                "ar": "/ pers."
+              },
+              "amount": 1800
+            }
+          ],
+          "featured": true
+        }
+      ]
+    },
+    {
+      "id": "falafel",
+      "name": {
+        "fr": "Falafels & mezzés",
+        "en": "Falafel & mezze",
+        "ar": "فلافل ومازة"
+      },
+      "site": {
+        "photo": "src/assets/img/cat-falafel.webp"
+      },
+      "items": [
+        {
+          "id": "falafel",
+          "name": {
+            "fr": "Falafels",
+            "en": "Falafel",
+            "ar": "فلافل"
+          },
+          "description": {
+            "fr": "Croustillants à l'extérieur, fondants à l'intérieur.",
+            "en": "Crispy outside, soft inside.",
+            "ar": "مقرمشة من الخارج، طرية من الداخل."
+          },
+          "prices": [
+            {
+              "amount": 750
+            }
+          ],
+          "tags": [
+            "vegetarian"
+          ],
+          "photo": {
+            "small": "src/assets/img/dish-falafel.webp",
+            "large": "src/assets/img/dish-falafel.webp"
+          }
+        },
+        {
+          "id": "hommos",
+          "name": {
+            "fr": "Hommos",
+            "en": "Hummus",
+            "ar": "حمص"
+          },
+          "description": {
+            "fr": "Un morceau de pain, une bonne dose de hommos.",
+            "en": "A piece of bread, a generous scoop of hummus.",
+            "ar": "قطعة خبز وكمية سخية من الحمص."
+          },
+          "prices": [],
+          "tags": [
+            "vegetarian"
+          ],
+          "photo": {
+            "small": "src/assets/img/dish-hommos.webp",
+            "large": "src/assets/img/dish-hommos.webp"
+          }
+        },
+        {
+          "id": "assiette-taouk",
+          "name": {
+            "fr": "Assiette Shish Taouk",
+            "en": "Shish Taouk plate",
+            "ar": "صحن شيش طاووق"
+          },
+          "description": {
+            "fr": "Poulet mariné et grillé, frites dorées, salade fraîche, hommos et sauce à l'ail maison.",
+            "en": "Marinated grilled chicken, golden fries, fresh salad, hummus and homemade garlic sauce.",
+            "ar": "دجاج متبّل ومشوي، بطاطا مقلية ذهبية، سلطة طازجة، حمص وصلصة الثوم المنزلية."
+          },
+          "prices": [],
+          "tags": [
+            "new"
+          ],
+          "photo": {
+            "small": "src/assets/img/dish-assiette-taouk.webp",
+            "large": "src/assets/img/dish-assiette-taouk.webp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cotes",
+      "name": {
+        "fr": "À côté & boissons",
+        "en": "Sides & drinks",
+        "ar": "إضافات ومشروبات"
+      },
+      "photos": false,
+      "site": {
+        "photo": "src/assets/img/cat-cotes.webp"
+      },
+      "items": [
+        {
+          "id": "frites",
+          "name": {
+            "fr": "Frites",
+            "en": "Fries",
+            "ar": "بطاطا مقلية"
+          },
+          "prices": [
+            {
+              "amount": 390
+            }
+          ],
+          "tags": [
+            "vegetarian"
+          ]
+        },
+        {
+          "id": "canette",
+          "name": {
+            "fr": "Canette",
+            "en": "Soft drink (can)",
+            "ar": "مشروب غازي (علبة)"
+          },
+          "prices": [
+            {
+              "amount": 300
+            }
+          ],
+          "tags": [
+            "vegetarian"
+          ]
+        },
+        {
+          "id": "eau",
+          "name": {
+            "fr": "Eau 50 cl",
+            "en": "Water 50 cl",
+            "ar": "ماء 50 سل"
+          },
+          "prices": [
+            {
+              "amount": 250
+            }
+          ],
+          "tags": [
+            "vegetarian"
+          ]
+        }
+      ]
+    }
+  ]
+}
