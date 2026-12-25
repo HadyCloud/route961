@@ -30,9 +30,9 @@ TanStack Start, React 19, Tailwind CSS v4, react-i18next, GSAP. Built for Cloudf
 (`wrangler.jsonc` name `route961`).
 
 ## La carte
-Elle est dans `content/carte.json`. Le restaurateur la modifie depuis « Ma carte » sur locabey.com (repo `HadyCloud/reservations`, qui définit le format) : chaque publication est un commit ici.
-- La plateforme n'écrit que ce fichier et `public/carte-photos/` : les photos envoyées, et `version.json`, qui lui dit qu'une publication est en ligne.
-- On peut aussi modifier le fichier à la main : la plateforme repart de ce qui est sur GitHub. Prix en centimes ; sans prix, le site affiche « Prix en boutique ».
+Elle est dans `content/carte.json`. Le restaurateur la modifie dans Locabey Editor, https://editor.locabey.com (repo `HadyCloud/locabey-editor`, qui définit le format) : chaque publication est un commit ici.
+- L'éditeur n'écrit que ce fichier et `public/carte-photos/` : les photos envoyées, et `version.json`, qui lui dit qu'une publication est en ligne.
+- On peut aussi modifier le fichier à la main : l'éditeur repart de ce qui est sur GitHub. Prix en centimes ; sans prix, le site affiche « Prix en boutique ».
 - `src/lib/carte-schema.ts` vérifie le fichier pendant le build : s'il n'est pas valide, le build s'arrête et le site en ligne ne change pas.
 - Un texte sans traduction à jour s'affiche en français. Les plats masqués et les rubriques vides ne s'affichent pas.
 - Le prix des soirées Open Wings vient du plat `open-wings`, sur la carte comme sur l'accueil.

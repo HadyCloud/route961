@@ -5,7 +5,7 @@ Ces points-là restent à valider avant la mise en ligne.
 
 ## Prix (priorité)
 Les prix viennent des pages **Deliveroo / Uber Eats** (prix livraison), relevés le 10/12/2026. Les prix en salle sont souvent plus bas.
-Ils se changent dans `content/carte.json`, ou par le gérant depuis locabey.com.
+Ils se changent dans `content/carte.json`, ou par le gérant dans Locabey Editor.
 | Plat | Prix sur le site | Note |
 |---|---|---|
 | Shawarma poulet | 10,50 € · menu 14,50 € | |

@@ -53,6 +53,6 @@ const photos = import.meta.glob<string>("../assets/img/{cat,dish}-*.webp", {
   import: "default",
 });
 
-/** Address of a photo of content/carte.json: one sent from locabey.com (public/carte-photos), or one of ours. */
+/** Address of a photo of content/carte.json: one sent from Locabey Editor (public/carte-photos), or one of ours. */
 export const photoUrl = (path: string) =>
   path.startsWith("public/") ? path.slice("public".length) : photos[path.replace(/^src/, "..")];

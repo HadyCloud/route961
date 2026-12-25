@@ -2,8 +2,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { z } from "zod";
 
 /**
- * Format of content/carte.json, the menu. The restaurateur edits it from "Ma carte" on locabey.com (repo
- * HadyCloud/reservations, which owns the format): each publication there is a commit here.
+ * Format of content/carte.json, the menu. The restaurateur edits it in Locabey Editor (repo
+ * HadyCloud/locabey-editor, which owns the format): each publication there is a commit here.
  * Used by vite.config.ts only: pages import its types, nothing of this file goes to the browser.
  */
 
@@ -18,7 +18,7 @@ const text = z.object({
 /** In cents. */
 const amount = z.number().int().positive();
 
-/** One sent from locabey.com, or one of ours: the names photoUrl() of carte.ts looks for. */
+/** One sent from Locabey Editor, or one of ours: the names photoUrl() of carte.ts looks for. */
 const photo = z
   .string()
   .regex(/^(public\/|src\/assets\/img\/(cat|dish)-[^/]+\.webp$)/)
