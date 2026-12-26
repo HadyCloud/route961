@@ -1,0 +1,3 @@
+# Photos sent by the restaurateur: each one has its own name. version.json, next to them, must never be kept.
+/carte-photos/*.jpg
+  Cache-Control: public, max-age=31536000, immutable

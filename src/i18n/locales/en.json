@@ -96,7 +96,7 @@
       "facts": [
         {
           "k": "Price",
-          "v": "€18 / person"
+          "v": "€{{amount}} / person"
         },
         {
           "k": "1st sitting",
@@ -131,101 +131,17 @@
       "titleEm": "on flavour."
     },
     "categoriesLabel": "Menu sections",
-    "categoryLabels": {
-      "sandwichs": "Sandwiches",
-      "burgers": "Burgers",
-      "wings": "Wings",
-      "falafel": "Falafel & mezze",
-      "cotes": "Sides & drinks"
-    },
     "filters": {
       "vegetarian": "Vegetarian"
     },
     "priceOnSite": "Price in store",
     "from": "from {{price}}",
-    "menuLabel": "Meal deal",
+    "extras": "Extras:",
     "notes": {
       "menu": "Meal deal: with fries, a sauce and a drink.",
       "wings": "Three recipes for your wings: 961, Garlic love and Barbecue chill."
     },
-    "legal": "Prices include VAT, are given as a guide and may change. Any allergy? Please tell the team before ordering.",
-    "dishes": {
-      "sandwichs": {
-        "shawarma": {
-          "name": "Chicken shawarma",
-          "desc": "From the spit to the Lebanese bread, with the house sauce."
-        },
-        "shishTaouk": {
-          "name": "Shish taouk",
-          "desc": "Marinated grilled chicken, rolled in Lebanese bread."
-        },
-        "caesar": {
-          "name": "Chicken Caesar wrap",
-          "desc": "The Caesar classic, as a wrap."
-        },
-        "veggy": {
-          "name": "Veggy wrap",
-          "desc": "Falafel wrap, 100% vegetarian."
-        },
-        "king961": {
-          "name": "King 961",
-          "desc": "The no. 1 shawarma: shawarma, fries, pickles, garlic sauce and Lebanese bread."
-        },
-        "sandwichXl": {
-          "name": "XL sandwich",
-          "desc": "Same taste, same pleasure… just a LOT bigger."
-        }
-      },
-      "burgers": {
-        "burger961": {
-          "name": "961 Burger",
-          "desc": "The house signature burger, built step by step."
-        },
-        "libanais": {
-          "name": "Lebanese-style burger",
-          "desc": "Meat with oriental spices, coleslaw and house sauce."
-        },
-        "doublePatty": {
-          "name": "Double Patty",
-          "desc": "Two juicy patties and melted cheese."
-        }
-      },
-      "wings": {
-        "wings961": {
-          "name": "961 Wings",
-          "desc": "Your choice: 961, Garlic love or Barbecue chill."
-        },
-        "openWings": {
-          "name": "All-you-can-eat Open Wings",
-          "desc": "On selected nights, booking on 03 63 66 23 22. Dates announced on Instagram."
-        }
-      },
-      "falafel": {
-        "falafel": {
-          "name": "Falafel",
-          "desc": "Crispy outside, soft inside."
-        },
-        "hommos": {
-          "name": "Hummus",
-          "desc": "A piece of bread, a generous scoop of hummus."
-        },
-        "assietteTaouk": {
-          "name": "Shish Taouk plate",
-          "desc": "Marinated grilled chicken, golden fries, fresh salad, hummus and homemade garlic sauce."
-        }
-      },
-      "cotes": {
-        "frites": {
-          "name": "Fries"
-        },
-        "canette": {
-          "name": "Soft drink (can)"
-        },
-        "eau": {
-          "name": "Water 50 cl"
-        }
-      }
-    }
+    "legal": "Prices include VAT, are given as a guide and may change. Any allergy? Please tell the team before ordering."
   },
   "infos": {
     "about": {

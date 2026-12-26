@@ -96,7 +96,7 @@
       "facts": [
         {
           "k": "Prix",
-          "v": "18 € / pers."
+          "v": "{{amount}} € / pers."
         },
         {
           "k": "1er service",
@@ -131,101 +131,17 @@
       "titleEm": "de saveurs."
     },
     "categoriesLabel": "Rubriques de la carte",
-    "categoryLabels": {
-      "sandwichs": "Sandwichs",
-      "burgers": "Burgers",
-      "wings": "Wings",
-      "falafel": "Falafels & mezzés",
-      "cotes": "À côté & boissons"
-    },
     "filters": {
       "vegetarian": "Végétarien"
     },
     "priceOnSite": "Prix en boutique",
     "from": "dès {{price}}",
-    "menuLabel": "En menu",
+    "extras": "En supplément :",
     "notes": {
       "menu": "En menu : avec des frites, une sauce et une boisson.",
       "wings": "Trois recettes pour vos wings : 961, Garlic love et Barbecue chill."
     },
-    "legal": "Prix TTC, donnés à titre indicatif et susceptibles d'évoluer. Une allergie ? Signalez-la à l'équipe avant de commander.",
-    "dishes": {
-      "sandwichs": {
-        "shawarma": {
-          "name": "Shawarma poulet",
-          "desc": "De la broche au pain libanais, avec la sauce maison."
-        },
-        "shishTaouk": {
-          "name": "Shish taouk",
-          "desc": "Poulet mariné et grillé, roulé dans le pain libanais."
-        },
-        "caesar": {
-          "name": "Chicken Caesar wrap",
-          "desc": "Le classique Caesar, version wrap."
-        },
-        "veggy": {
-          "name": "Veggy wrap",
-          "desc": "Wrap aux falafels, 100 % végétarien."
-        },
-        "king961": {
-          "name": "King 961",
-          "desc": "Le shawarma n°1 : shawarma, frites, cornichons, sauce à l'ail et pain libanais."
-        },
-        "sandwichXl": {
-          "name": "Sandwich XL",
-          "desc": "Même goût, même plaisir… mais en beaucoup plus grand."
-        }
-      },
-      "burgers": {
-        "burger961": {
-          "name": "961 Burger",
-          "desc": "Le burger signature de la maison, monté étape par étape."
-        },
-        "libanais": {
-          "name": "Burger à la libanaise",
-          "desc": "Viande aux épices orientales, coleslaw et sauce maison."
-        },
-        "doublePatty": {
-          "name": "Double Patty",
-          "desc": "Deux steaks bien juteux et du fromage fondant."
-        }
-      },
-      "wings": {
-        "wings961": {
-          "name": "961 Wings",
-          "desc": "Au choix : 961, Garlic love ou Barbecue chill."
-        },
-        "openWings": {
-          "name": "Open Wings à volonté",
-          "desc": "Certains soirs, sur réservation au 03 63 66 23 22. Dates annoncées sur Instagram."
-        }
-      },
-      "falafel": {
-        "falafel": {
-          "name": "Falafels",
-          "desc": "Croustillants à l'extérieur, fondants à l'intérieur."
-        },
-        "hommos": {
-          "name": "Hommos",
-          "desc": "Un morceau de pain, une bonne dose de hommos."
-        },
-        "assietteTaouk": {
-          "name": "Assiette Shish Taouk",
-          "desc": "Poulet mariné et grillé, frites dorées, salade fraîche, hommos et sauce à l'ail maison."
-        }
-      },
-      "cotes": {
-        "frites": {
-          "name": "Frites"
-        },
-        "canette": {
-          "name": "Canette"
-        },
-        "eau": {
-          "name": "Eau 50 cl"
-        }
-      }
-    }
+    "legal": "Prix TTC, donnés à titre indicatif et susceptibles d'évoluer. Une allergie ? Signalez-la à l'équipe avant de commander."
   },
   "infos": {
     "about": {

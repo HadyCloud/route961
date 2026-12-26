@@ -5,7 +5,9 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslation } from "react-i18next";
 import { ReservationSection } from "@/components/reservation";
 import { Arch, SectionHead, Watermark, Stars, BUSINESS, FindUs, Wordmark, useReveal } from "@/components/brand";
+import { MenuText } from "@/components/menu-text";
 import { REVIEWS } from "@/data/reviews";
+import { CATEGORIES, OPEN_WINGS_PRICE, formatAmount, menuText } from "@/lib/carte";
 import { SITE_URL } from "@/lib/site";
 import { useDetectedLanguage } from "@/i18n";
 import heroBurger from "@/assets/img/hero-burger.webp";
@@ -39,12 +41,16 @@ const HERO_SLIDES = [
   { src: heroWings, pos: "50% 50%", key: "wings" },
 ];
 
+/** Categories of the menu (content/carte.json). One without any dish left is not shown. */
 const CRAVINGS = [
-  { n: "01", img: cravSandwichs, key: "sandwichs" },
-  { n: "02", img: cravBurgers, key: "burgers" },
-  { n: "03", img: cravWings, key: "wings" },
-  { n: "04", img: cravFalafel, key: "falafel" },
-];
+  { img: cravSandwichs, key: "sandwichs" },
+  { img: cravBurgers, key: "burgers" },
+  { img: cravWings, key: "wings" },
+  { img: cravFalafel, key: "falafel" },
+].flatMap((c) => {
+  const category = CATEGORIES.find(({ id }) => id === c.key);
+  return category ? [{ ...c, name: category.name }] : [];
+});
 
 function HeroSlides() {
   const { t } = useTranslation();
@@ -119,7 +125,9 @@ function ReviewCard({ name, body, lang }: { name: string; body: string; lang: st
 
 function Index() {
   useDetectedLanguage();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const amount = formatAmount(OPEN_WINGS_PRICE, true);
+  const openWingsPrice = i18n.language === "en" ? amount.replace(",", ".") : amount;
   const ref = useReveal();
   const heroRef = useHeroScroll();
   const half = Math.ceil(REVIEWS.length / 2);
@@ -215,17 +223,17 @@ function Index() {
         />
         <div className="mx-auto max-w-7xl mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-5 gap-y-12 sm:gap-10">
           {CRAVINGS.map((c, i) => {
-            const title = t(`carte.categoryLabels.${c.key}`);
+            const title = menuText(c.name, i18n.language);
             return (
               <Link key={c.key} to="/carte" search={{ cat: c.key }} className="rise group relative block">
                 <div className={i % 2 ? "tilt-r" : "tilt-l"}>
                   <Arch src={c.img} alt={title} className="aspect-[3/4]">
-                    <span aria-hidden className="num-tag">{c.n}<small>/0{CRAVINGS.length}</small></span>
+                    <span aria-hidden className="num-tag">{`0${i + 1}`}<small>/0{CRAVINGS.length}</small></span>
                   </Arch>
                 </div>
                 <div className="mt-6 text-center">
                   <h3 className="display text-2xl sm:text-3xl text-[color:var(--cream)] group-hover:text-white transition-colors">
-                    {title}
+                    <MenuText text={c.name} />
                   </h3>
                   <div className="mt-2 inline-flex items-center gap-1 font-[family-name:var(--font-label)] font-medium text-[color:var(--sand)] group-hover:text-white tracking-[0.18em] text-xs uppercase transition-colors">
                     {t("common.discover")} <span aria-hidden className="rtl:rotate-180">→</span>
@@ -259,7 +267,7 @@ function Index() {
             <div className="mt-6 h-px w-24 bg-white/60 hidden md:block" />
             <p className="mt-3 md:mt-6 text-base md:text-lg text-white/90 max-w-lg">{t("home.openWings.text")}</p>
             <ul className="mt-4 md:mt-8 grid grid-cols-3 gap-2 md:gap-4 max-w-xl">
-              {(t("home.openWings.facts", { returnObjects: true }) as { k: string; v: string }[]).map((f) => (
+              {(t("home.openWings.facts", { returnObjects: true, amount: openWingsPrice }) as { k: string; v: string }[]).map((f) => (
                 <li key={f.k} className="rounded-2xl border border-white/40 bg-white/[0.06] px-2.5 py-2 md:px-4 md:py-3">
                   <div className="font-[family-name:var(--font-label)] font-medium text-[0.52rem] md:text-[0.62rem] uppercase tracking-[0.12em] md:tracking-[0.22em] text-white/75 whitespace-nowrap">{f.k}</div>
                   <div className="mt-1 font-[family-name:var(--font-display)] font-semibold text-[0.95rem] md:text-xl uppercase whitespace-nowrap" dir="auto">{f.v}</div>

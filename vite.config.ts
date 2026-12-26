@@ -5,6 +5,10 @@
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { checkCarte } from "./src/lib/carte-schema";
+
+// The build stops when content/carte.json is not valid, and the site online stays as it is.
+checkCarte();
 
 export default defineConfig({
   tanstackStart: {

@@ -6,3 +6,6 @@ pnpm-lock.yaml
 package-lock.json
 bun.lock
 routeTree.gen.ts
+# Written by Locabey Editor
+content/carte.json
+public/carte-photos
