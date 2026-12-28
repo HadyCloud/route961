@@ -18,6 +18,11 @@
         "en": "Sandwiches",
         "ar": "ساندويشات"
       },
+      "note": {
+        "fr": "En menu : avec des frites, une sauce et une boisson.",
+        "en": "Meal deal: with fries, a sauce and a drink.",
+        "ar": "الوجبة: مع بطاطا مقلية وصلصة ومشروب."
+      },
       "priceLabels": [
         {
           "fr": "Seul",
@@ -31,8 +36,7 @@
         }
       ],
       "site": {
-        "photo": "src/assets/img/cat-sandwichs.webp",
-        "note": "menu"
+        "photo": "src/assets/img/cat-sandwichs.webp"
       },
       "items": [
         {
@@ -216,6 +220,11 @@
         "en": "Burgers",
         "ar": "برغر"
       },
+      "note": {
+        "fr": "En menu : avec des frites, une sauce et une boisson.",
+        "en": "Meal deal: with fries, a sauce and a drink.",
+        "ar": "الوجبة: مع بطاطا مقلية وصلصة ومشروب."
+      },
       "priceLabels": [
         {
           "fr": "Seul",
@@ -229,8 +238,7 @@
         }
       ],
       "site": {
-        "photo": "src/assets/img/cat-burgers.webp",
-        "note": "menu"
+        "photo": "src/assets/img/cat-burgers.webp"
       },
       "items": [
         {
@@ -332,9 +340,13 @@
         "en": "Wings",
         "ar": "وينغز"
       },
+      "note": {
+        "fr": "Trois recettes pour vos wings : 961, Garlic love et Barbecue chill.",
+        "en": "Three recipes for your wings: 961, Garlic love and Barbecue chill.",
+        "ar": "ثلاث وصفات للوينغز: 961 وGarlic love وBarbecue chill."
+      },
       "site": {
-        "photo": "src/assets/img/cat-wings.webp",
-        "note": "wings"
+        "photo": "src/assets/img/cat-wings.webp"
       },
       "items": [
         {

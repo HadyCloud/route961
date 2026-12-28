@@ -137,10 +137,6 @@
     "priceOnSite": "Price in store",
     "from": "from {{price}}",
     "extras": "Extras:",
-    "notes": {
-      "menu": "Meal deal: with fries, a sauce and a drink.",
-      "wings": "Three recipes for your wings: 961, Garlic love and Barbecue chill."
-    },
     "legal": "Prices include VAT, are given as a guide and may change. Any allergy? Please tell the team before ordering."
   },
   "infos": {

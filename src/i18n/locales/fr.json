@@ -137,10 +137,6 @@
     "priceOnSite": "Prix en boutique",
     "from": "dès {{price}}",
     "extras": "En supplément :",
-    "notes": {
-      "menu": "En menu : avec des frites, une sauce et une boisson.",
-      "wings": "Trois recettes pour vos wings : 961, Garlic love et Barbecue chill."
-    },
     "legal": "Prix TTC, donnés à titre indicatif et susceptibles d'évoluer. Une allergie ? Signalez-la à l'équipe avant de commander."
   },
   "infos": {
