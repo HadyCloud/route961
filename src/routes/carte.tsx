@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { SectionHead, Watermark, useReveal, Arch, BUSINESS } from "@/components/brand";
 import { SITE_URL } from "@/lib/site";
 import { useDetectedLanguage } from "@/i18n";
+import { AllergenLegend, DishAllergens } from "@/components/allergens";
 import { MenuText } from "@/components/menu-text";
 import { CATEGORIES, formatPrice, menuText, photoUrl, pricesOf } from "@/lib/carte";
 import type { Category, Item } from "@/lib/carte-schema";
@@ -175,6 +176,7 @@ function CartePage() {
                         </span>
                       </div>
                       {d.description ? <p className="mt-2 text-[color:var(--cream)]/75 text-[0.95rem]"><MenuText text={d.description} /></p> : null}
+                      <DishAllergens allergens={d.allergens} />
                       <Options category={current} d={d} />
                     </div>
                   </article>
@@ -190,16 +192,20 @@ function CartePage() {
                       <span className="price" dir="ltr">{priceLabel(d)}</span>
                     </div>
                     {d.description ? <p className="mt-1 text-[color:var(--cream)]/65 text-sm"><MenuText text={d.description} /></p> : null}
+                    <DishAllergens allergens={d.allergens} />
                     <Options category={current} d={d} />
                   </div>
                 ))}
               </div>
             )}
 
-            {current.site.note ? (
-              <p className="mt-10 text-sm text-[color:var(--sand)]">{t(`carte.notes.${current.site.note}`)}</p>
+            {current.note ? (
+              <p className="mt-10 text-sm text-[color:var(--sand)]">
+                <MenuText text={current.note} />
+              </p>
             ) : null}
 
+            <AllergenLegend />
             <p className="mt-10 text-xs text-[color:var(--cream)]/55 border-t border-[color:var(--line-soft)] pt-6 leading-relaxed">
               {t("carte.legal")}
             </p>

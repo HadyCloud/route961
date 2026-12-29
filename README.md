@@ -35,6 +35,8 @@ Elle est dans `content/carte.json`. Le restaurateur la modifie dans Locabey Edit
 - On peut aussi modifier le fichier à la main : l'éditeur repart de ce qui est sur GitHub. Prix en centimes ; sans prix, le site affiche « Prix en boutique ».
 - `src/lib/carte-schema.ts` vérifie le fichier pendant le build : s'il n'est pas valide, le build s'arrête et le site en ligne ne change pas.
 - Un texte sans traduction à jour s'affiche en français. Les plats masqués et les rubriques vides ne s'affichent pas.
+- Les allergènes d'un plat s'affichent en icônes sous sa description, avec leurs noms en bas de la carte. Icônes et noms sont dans `src/lib/allergens.ts`, le même fichier que dans l'éditeur.
+- `content/carte-pdf.css` est le style de la carte que le restaurateur imprime depuis l'éditeur. Le site ne s'en sert pas.
 - Le prix des soirées Open Wings vient du plat `open-wings`, sur la carte comme sur l'accueil.
 
 ## Content

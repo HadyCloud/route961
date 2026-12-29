@@ -38,7 +38,7 @@ Si ce sont d'autres plats, on échange les légendes.
 - **Horaires :** ceux de Google (lun 19h–22h30 · mar–sam 12h–15h / 19h–23h · dim 12h–15h / 19h–22h30). Jours fériés ?
 - **Végétarien :** Veggy wrap, falafels, hommos, frites. Sauces et pain sans produit animal ?
 - **Too Good To Go :** ils y sont (panier 3,49 €). On l'ajoute au site ?
-- **Allergènes :** pas d'info. Le site renvoie vers l'équipe.
+- **Allergènes :** pas encore d'info. Le restaurateur peut les cocher plat par plat dans Locabey Editor ; d'ici là, le site renvoie vers l'équipe.
 
 ## Textes
 - « 961, c'est l'indicatif du Liban » : c'est bien l'idée du nom ?

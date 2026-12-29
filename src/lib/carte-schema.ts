@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { z } from "zod";
+import { ALLERGEN_KEYS } from "./allergens";
 
 /**
  * Format of content/carte.json, the menu. The restaurateur edits it in Locabey Editor (repo
@@ -32,6 +33,7 @@ const item = z.object({
   prices: z.array(z.object({ label: text.optional(), amount })),
   addons: z.array(z.object({ name: text, amount })).optional(),
   tags: z.array(z.enum(["signature", "new", "vegetarian"])).optional(),
+  allergens: z.array(z.enum(ALLERGEN_KEYS)).optional(),
   photo: z.object({ small: photo, large: photo }).optional(),
   /** Sold out: not shown. */
   hidden: z.boolean().optional(),
@@ -42,11 +44,13 @@ const item = z.object({
 const category = z.object({
   id: z.string().min(1),
   name: text,
+  /** A sentence that holds for all its dishes. */
+  note: text.optional(),
   /** false: a plain list, without photos. */
   photos: z.boolean().optional(),
   /** The usual prices of a dish. The first one is shown without its name: "Seul", then "En menu". */
   priceLabels: z.array(text).optional(),
-  site: z.object({ photo, note: z.enum(["menu", "wings"]).optional() }),
+  site: z.object({ photo }),
   items: z.array(item),
 });
 
