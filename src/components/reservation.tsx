@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -33,6 +34,10 @@ export function ReservationSection() {
             data-radius="10"
           />
         </div>
+        <p className="mt-3 text-center text-xs text-[color:var(--cream)]/75">
+          {t("legal.formNote")}{" "}
+          <Link to="/mentions-legales" hash="donnees" className="underline underline-offset-4">{t("legal.link")}</Link>
+        </p>
       </div>
     </section>
   );

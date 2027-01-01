@@ -137,7 +137,7 @@
     "priceOnSite": "Price in store",
     "from": "from {{price}}",
     "extras": "Extras:",
-    "legal": "Prices include VAT, are given as a guide and may change. Any allergy? Please tell the team before ordering."
+    "legal": "Prices include VAT and service, are given as a guide and may change. Any allergy? Please tell the team before ordering."
   },
   "infos": {
     "about": {
@@ -165,5 +165,78 @@
     "4": "Thu",
     "5": "Fri",
     "6": "Sat"
+  },
+  "legal": {
+    "link": "Legal notice",
+    "title": "Legal *notice*",
+    "publisher": "Publisher",
+    "company": "Company",
+    "companyLine": "{form} (French company), share capital {capital}",
+    "seat": "Registered office",
+    "siret": "SIRET number",
+    "register": "Registration",
+    "vat": "VAT number",
+    "phone": "Phone",
+    "email": "Email",
+    "director": "Publication director",
+    "directorRole": "{name}, legal representative of the company",
+    "host": "Host",
+    "hostName": "Name",
+    "address": "Address",
+    "website": "Website",
+    "ip": "Intellectual property",
+    "metaTitle": "Legal notice · Route 961",
+    "metaDescription": "Publisher, host, personal data and cookies of the Route 961 website.",
+    "ipTexts": [
+      "The texts, logo, photos, menu and layout of this site are protected. They belong to the restaurant or to their respective authors: no reproduction without written permission.",
+      "The map comes from OpenStreetMap, © OpenStreetMap contributors, ODbL licence.",
+      "The reviews quoted remain the property of their authors."
+    ],
+    "data": "Personal data",
+    "dataIntro": "This site has no advertising and no audience measurement. The only data you give the restaurant is what you enter in the booking form.",
+    "dataFacts": [
+      {
+        "label": "Controller",
+        "text": "L'ADONIS, for the restaurant Route 961"
+      },
+      {
+        "label": "Data",
+        "text": "Name, phone, email, date, time, number of guests and an optional note, as well as the IP address, to block abuse. Without the fields marked with an asterisk, the booking cannot be recorded."
+      },
+      {
+        "label": "Use",
+        "text": "To record, confirm and manage your booking."
+      },
+      {
+        "label": "Legal basis",
+        "text": "Performance of the booking you ask for, and the restaurant’s legitimate interest in protecting the form against abuse."
+      },
+      {
+        "label": "Recipients",
+        "text": "The restaurant and its technical providers: Locabey (booking module), Cloudflare (hosting and the Turnstile anti-robot check) and Brevo (sending emails). Your data is neither sold nor passed on."
+      },
+      {
+        "label": "Retention",
+        "text": "3 years after your last booking. The data is then anonymised."
+      }
+    ],
+    "formNote": "Your data and your rights:",
+    "dataTexts": [
+      "The note is optional. For an allergy, it is best to call the restaurant. If you write it in the note, it is only used to prepare your visit.",
+      "When you open a page, Cloudflare receives your IP address, which is needed to send you the site and protect it. OpenStreetMap also receives it when the map is shown.",
+      "Cloudflare is an American company: data may be processed outside the European Union, with the safeguards required by the GDPR.",
+      "You can ask for access to your data, its correction, deletion, portability or restricted use, and object to its use. Simply contact the restaurant, using the details at the top of this page. You can also lodge a complaint with the CNIL, the French data protection authority, at cnil.fr."
+    ],
+    "cookies": "Cookies",
+    "cookiesTexts": [
+      "This site sets no cookies. If you change language, your browser remembers that choice (“r961-lang”) until you clear it. It also remembers your position on the pages (“tsr-scroll-restoration”), until you close the tab.",
+      "Cloudflare may add a technical security cookie to keep robots out. None of this is used to track you: your consent is not required, and no banner is shown."
+    ],
+    "reviews": "Customer reviews",
+    "reviewsText": "The reviews shown are a selection of reviews published on Google. The rating is the one on the restaurant’s Google listing on the day it was noted. The restaurant has not checked that their authors came to the restaurant.",
+    "mediation": "Consumer mediation",
+    "mediationText": "In case of a dispute, contact the restaurant first. If no solution is found, you can refer the matter, free of charge, to its consumer mediator.",
+    "mediator": "Mediator",
+    "prevail": "If the translations differ, the French version prevails."
   }
 }

@@ -13,6 +13,30 @@ export const BUSINESS = {
   addressShort: "40 pl. Nouvelle Aventure",
   phone: "03 63 66 23 22",
   phoneHref: "tel:+33363662322",
+  // Already shown by the booking form (Locabey).
+  email: "route961@gmail.com" as string | null,
+  /**
+   * Page /mentions-legales. Sources: Annuaire des entreprises, BODACC and VIES, 2027-01-01, to be checked against a
+   * recent Kbis. A field left null shows between brackets on the page.
+   */
+  legal: {
+    company: "L'ADONIS",
+    form: "SASU",
+    capital: 1000,
+    siret: "999 854 367 00011",
+    rcs: "RCS Lille Métropole 999 854 367",
+    vat: "FR06 999854367",
+    publisher: "Rita Mhanna",
+    /** Consumer mediator the restaurant has joined (Code de la consommation, L. 616-1). */
+    mediator: null as { name: string; address: string; url: string } | null,
+    host: {
+      name: "Cloudflare, Inc.",
+      address: "101 Townsend St., San Francisco, CA 94107, USA",
+      phone: "+1 650 319 8930",
+      phoneHref: "tel:+16503198930",
+      url: "https://www.cloudflare.com",
+    },
+  },
   instagram: "@route961.fr",
   instagramUrl: "https://www.instagram.com/route961.fr/",
   // The restaurant's own link in bio (Instagram), checked 2026-12-10.

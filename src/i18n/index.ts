@@ -44,8 +44,8 @@ export function applyDetectedLanguage() {
     const matched = (SUPPORTED_LANGUAGES as readonly string[]).includes(browserLang)
       ? (browserLang as Lang)
       : "fr";
+    // Nothing is stored here: only a language the visitor picks is remembered (see /mentions-legales).
     if (matched !== i18n.language) void i18n.changeLanguage(matched);
-    window.localStorage.setItem(STORAGE_KEY, matched);
   } catch {
     // localStorage unavailable (private mode, etc.): stay on default "fr".
   }

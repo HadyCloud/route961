@@ -137,7 +137,7 @@
     "priceOnSite": "Prix en boutique",
     "from": "dès {{price}}",
     "extras": "En supplément :",
-    "legal": "Prix TTC, donnés à titre indicatif et susceptibles d'évoluer. Une allergie ? Signalez-la à l'équipe avant de commander."
+    "legal": "Prix nets, service compris, donnés à titre indicatif et susceptibles d'évoluer. Une allergie ? Signalez-la à l'équipe avant de commander."
   },
   "infos": {
     "about": {
@@ -165,5 +165,78 @@
     "4": "Jeu",
     "5": "Ven",
     "6": "Sam"
+  },
+  "legal": {
+    "link": "Mentions légales",
+    "title": "Mentions *légales*",
+    "publisher": "Éditeur du site",
+    "company": "Société",
+    "companyLine": "{form} au capital de {capital}",
+    "seat": "Siège social",
+    "siret": "SIRET",
+    "register": "Immatriculation",
+    "vat": "TVA intracommunautaire",
+    "phone": "Téléphone",
+    "email": "Email",
+    "director": "Directeur de la publication",
+    "directorRole": "{name}, représentant légal de la société",
+    "host": "Hébergeur",
+    "hostName": "Nom",
+    "address": "Adresse",
+    "website": "Site web",
+    "ip": "Propriété intellectuelle",
+    "metaTitle": "Mentions légales · Route 961",
+    "metaDescription": "Éditeur, hébergeur, données personnelles et cookies du site de Route 961.",
+    "ipTexts": [
+      "Les textes, le logo, les photos, la carte et la mise en page de ce site sont protégés. Ils appartiennent au restaurant ou à leurs auteurs respectifs : toute reproduction sans accord écrit est interdite.",
+      "Le plan vient d'OpenStreetMap, © les contributeurs d'OpenStreetMap, licence ODbL.",
+      "Les avis cités restent la propriété de leurs auteurs."
+    ],
+    "data": "Données personnelles",
+    "dataIntro": "Ce site ne contient aucune publicité et aucun outil de mesure d'audience. Les seules données que vous confiez au restaurant sont celles du formulaire de réservation.",
+    "dataFacts": [
+      {
+        "label": "Responsable",
+        "text": "L'ADONIS, pour le restaurant Route 961"
+      },
+      {
+        "label": "Données",
+        "text": "Nom, téléphone, email, date, heure, nombre de personnes et note facultative, ainsi que l'adresse IP, pour bloquer les abus. Sans les champs marqués d'un astérisque, la réservation ne peut pas être enregistrée."
+      },
+      {
+        "label": "Utilisation",
+        "text": "Enregistrer, confirmer et gérer votre réservation."
+      },
+      {
+        "label": "Base légale",
+        "text": "L'exécution de la réservation que vous demandez, et l'intérêt légitime du restaurant à protéger le formulaire contre les abus."
+      },
+      {
+        "label": "Destinataires",
+        "text": "Le restaurant et ses prestataires techniques : Locabey (module de réservation), Cloudflare (hébergement et contrôle anti-robot Turnstile) et Brevo (envoi des emails). Vos données ne sont ni vendues, ni cédées."
+      },
+      {
+        "label": "Durée de conservation",
+        "text": "3 ans après votre dernière réservation. Elles sont ensuite anonymisées."
+      }
+    ],
+    "formNote": "Vos données et vos droits :",
+    "dataTexts": [
+      "La note est facultative. Pour une allergie, mieux vaut appeler le restaurant. Si vous l'écrivez dans la note, elle ne sert qu'à préparer votre venue.",
+      "Quand vous ouvrez une page, Cloudflare reçoit votre adresse IP, nécessaire pour vous envoyer le site et le protéger. OpenStreetMap la reçoit aussi quand le plan s'affiche.",
+      "Cloudflare est une société américaine : des données peuvent être traitées hors de l'Union européenne, avec les garanties prévues par le RGPD.",
+      "Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, leur portabilité ou la limitation de leur utilisation, et vous y opposer. Il suffit de contacter le restaurant, dont les coordonnées sont en haut de cette page. Vous pouvez aussi adresser une réclamation à la CNIL, sur cnil.fr."
+    ],
+    "cookies": "Cookies",
+    "cookiesTexts": [
+      "Ce site ne pose aucun cookie. Si vous changez de langue, votre navigateur retient ce choix (« r961-lang ») jusqu'à ce que vous l'effaciez. Il retient aussi votre position dans les pages (« tsr-scroll-restoration »), jusqu'à la fermeture de l'onglet.",
+      "Cloudflare peut ajouter un cookie technique de sécurité pour écarter les robots. Rien de tout cela ne sert à vous suivre : votre accord n'est pas requis, et aucun bandeau ne s'affiche."
+    ],
+    "reviews": "Avis clients",
+    "reviewsText": "Les avis affichés sont une sélection d'avis publiés sur Google. La note est celle de la fiche Google du restaurant à la date du relevé. Le restaurant n'a pas vérifié que leurs auteurs sont venus sur place.",
+    "mediation": "Médiation de la consommation",
+    "mediationText": "En cas de litige, contactez d'abord le restaurant. Sans solution, vous pouvez saisir gratuitement le médiateur de la consommation dont il relève.",
+    "mediator": "Médiateur",
+    "prevail": ""
   }
 }

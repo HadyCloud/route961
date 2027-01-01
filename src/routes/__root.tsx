@@ -116,9 +116,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", sizes: "any" },
       { rel: "icon", href: "/icon-512.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&family=Yellowtail&family=Cairo:wght@400;600;700&display=swap" },
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(JSON_LD) }],
   }),
@@ -142,6 +139,19 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+/** One thin line, not a footer: the law asks for the legal notice to be one tap away from every page. */
+function SiteFoot() {
+  const { t } = useTranslation();
+  return (
+    <footer className="site-foot px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl">
+        <span>© Route 961</span>
+        <Link to="/mentions-legales">{t("legal.link")}</Link>
+      </div>
+    </footer>
+  );
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
@@ -161,6 +171,7 @@ function RootComponent() {
       <main>
         <Outlet />
       </main>
+      <SiteFoot />
     </QueryClientProvider>
   );
 }
