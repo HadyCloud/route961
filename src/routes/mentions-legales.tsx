@@ -50,7 +50,7 @@ function Facts({ rows }: { rows: [label: string, value: ReactNode][] }) {
 
 const texts = (list: string[]) => list.filter(Boolean).map((text) => <p key={text}>{text}</p>);
 
-/** Publisher, host and the visitor's data. Every fact comes from BUSINESS: a missing one shows as [FIELD]. */
+/** Publisher, host and the visitor's data. Every fact comes from BUSINESS: a missing one is hidden. */
 function LegalPage() {
   useDetectedLanguage();
   const { t, i18n } = useTranslation();
@@ -82,7 +82,7 @@ function LegalPage() {
               [l("vat"), ltr(legal.vat)],
               [l("director"), l("directorRole").replace("{name}", legal.publisher)],
               [l("phone"), out(BUSINESS.phoneHref, BUSINESS.phone)],
-              [l("email"), email ? out(`mailto:${email}`, email) : ltr("[EMAIL]")],
+              ...(email ? [[l("email"), out(`mailto:${email}`, email)] as [string, ReactNode]] : []),
             ]}
           />
         </Block>
@@ -103,23 +103,21 @@ function LegalPage() {
           {texts(list("dataTexts"))}
         </Block>
         <Block id="cookies" title={l("cookies")}>{texts(list("cookiesTexts"))}</Block>
-        <Block id="avis-clients" title={l("reviews")}>{texts([l("reviewsText")])}</Block>
-        <Block id="mediation" title={l("mediation")}>
-          {texts([l("mediationText")])}
-          <Facts
-            rows={[
-              [
-                l("mediator"),
-                mediator ? (
-                  <>{ltr(mediator.name)}<br />{ltr(mediator.address)}<br />{out(mediator.url, mediator.url.replace("https://", ""))}</>
-                ) : (
-                  ltr("[MEDIATEUR]")
-                ),
-              ],
-            ]}
-          />
-          {texts([l("prevail")])}
-        </Block>
+        <Block id="avis-clients" title={l("reviews")}>{texts([l("reviewsText"), mediator ? "" : l("prevail")])}</Block>
+        {mediator ? (
+          <Block id="mediation" title={l("mediation")}>
+            {texts([l("mediationText")])}
+            <Facts
+              rows={[
+                [
+                  l("mediator"),
+                  <>{ltr(mediator.name)}<br />{ltr(mediator.address)}<br />{out(mediator.url, mediator.url.replace("https://", ""))}</>,
+                ],
+              ]}
+            />
+            {texts([l("prevail")])}
+          </Block>
+        ) : null}
       </div>
     </div>
   );

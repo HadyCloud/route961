@@ -17,7 +17,7 @@ export const BUSINESS = {
   email: "route961@gmail.com" as string | null,
   /**
    * Page /mentions-legales. Sources: Annuaire des entreprises, BODACC and VIES, 2027-01-01, to be checked against a
-   * recent Kbis. A field left null shows between brackets on the page.
+   * recent Kbis. A field left null is hidden on the page.
    */
   legal: {
     company: "L'ADONIS",
@@ -27,7 +27,7 @@ export const BUSINESS = {
     rcs: "RCS Lille Métropole 999 854 367",
     vat: "FR06 999854367",
     publisher: "Rita Mhanna",
-    /** Consumer mediator the restaurant has joined (Code de la consommation, L. 616-1). */
+    /** Consumer mediator the restaurant has joined, required by law (Code de la consommation, L. 616-1). */
     mediator: null as { name: string; address: string; url: string } | null,
     host: {
       name: "Cloudflare, Inc.",
